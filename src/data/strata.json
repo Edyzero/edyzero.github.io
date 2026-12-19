@@ -1,0 +1,158 @@
+{
+  "policies": [
+    {
+      "id": "static_strong",
+      "json": 21,
+      "code": 0,
+      "math": 0,
+      "p50": 3989.874,
+      "p95": 4086.52375,
+      "usd": 1.1064276315789474
+    },
+    {
+      "id": "static_fast",
+      "json": 14,
+      "code": 12,
+      "math": 0,
+      "p50": 166.6745,
+      "p95": 887.41675,
+      "usd": 0.021273684210526313
+    },
+    {
+      "id": "heuristic_router",
+      "json": 14,
+      "code": 20,
+      "math": 0,
+      "p50": 420.3825,
+      "p95": 4044.9942499999997,
+      "usd": 0.21545460526315788
+    },
+    {
+      "id": "learned_cascade_router",
+      "json": 21,
+      "code": 20,
+      "math": 0,
+      "p50": 1039.0955,
+      "p95": 4076.0069999999996,
+      "usd": 0.5933032894736842
+    }
+  ],
+  "traces": [
+    {
+      "scenario": "normal",
+      "tier": "fast",
+      "cache": "miss",
+      "spans": [
+        {
+          "stage": "gateway.request",
+          "ms": 12.8972,
+          "start": 0.0
+        },
+        {
+          "stage": "guardrail.input",
+          "ms": 0.0332,
+          "start": 0.0575
+        },
+        {
+          "stage": "router.classify",
+          "ms": 0.0079,
+          "start": 0.1385
+        },
+        {
+          "stage": "cache.lookup",
+          "ms": 0.6579,
+          "start": 0.1702
+        },
+        {
+          "stage": "upstream.invoke",
+          "ms": 8.8233,
+          "start": 1.9653
+        },
+        {
+          "stage": "guardrail.output",
+          "ms": 0.5278,
+          "start": 11.7776
+        }
+      ]
+    },
+    {
+      "scenario": "cached",
+      "tier": "fast",
+      "cache": "exact",
+      "spans": [
+        {
+          "stage": "gateway.request",
+          "ms": 0.3969,
+          "start": 0.0
+        },
+        {
+          "stage": "guardrail.input",
+          "ms": 0.0247,
+          "start": 0.0384
+        },
+        {
+          "stage": "router.classify",
+          "ms": 0.0064,
+          "start": 0.0939
+        },
+        {
+          "stage": "cache.lookup",
+          "ms": 0.0292,
+          "start": 0.1175
+        },
+        {
+          "stage": "guardrail.output",
+          "ms": 0.0074,
+          "start": 0.1655
+        }
+      ]
+    },
+    {
+      "scenario": "outage",
+      "tier": "strong",
+      "cache": "bypass",
+      "spans": [
+        {
+          "stage": "gateway.request",
+          "ms": 96.1993,
+          "start": 0.0
+        },
+        {
+          "stage": "guardrail.input",
+          "ms": 0.0197,
+          "start": 0.0315
+        },
+        {
+          "stage": "router.classify",
+          "ms": 0.0046,
+          "start": 0.0796
+        },
+        {
+          "stage": "cache.lookup",
+          "ms": 0.0109,
+          "start": 0.1047
+        },
+        {
+          "stage": "upstream.invoke",
+          "ms": 1.2899,
+          "start": 0.4663
+        },
+        {
+          "stage": "upstream.invoke",
+          "ms": 0.7832,
+          "start": 34.3597
+        },
+        {
+          "stage": "upstream.invoke",
+          "ms": 30.0968,
+          "start": 65.2728
+        },
+        {
+          "stage": "guardrail.output",
+          "ms": 0.0124,
+          "start": 95.9945
+        }
+      ]
+    }
+  ]
+}

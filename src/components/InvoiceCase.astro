@@ -45,14 +45,20 @@ const related = (await guides(lang)).find((g) => g.project === "invoice")!;
       </div>
       <Crossover lang={lang} />
     </div>
-    <div class="prose after">{c.resultsAfter.map((p) => <p>{p}</p>)}<p class="links"><a href={`${site.invoiceRepo}/blob/main/docs/model-evaluation.md`}>{c.reports}</a><a href={related.href}>{related.title}</a></p></div>
+    <div class="prose after">{c.resultsAfter.map((p) => <p>{p}</p>)}<p class="links"><a href={`${site.invoiceRepo}/blob/main/docs/model-evaluation.md`}>{c.reports}</a><a href={`${site.invoiceRepo}/blob/main/reports/hybrid.json`} hreflang="en">{c.hybridLink}</a><a href={related.href}>{related.title}</a></p></div>
   </Part>
 
   <Part title={c.brokeTitle}>
     <div class="prose stories">{c.broke.map((b) => <div><h3>{b.name}</h3><p>{b.text}</p></div>)}</div>
   </Part>
 
-  <Part title={c.nextTitle} band><ul class="prose next">{c.next.map((n) => <li>{n}</li>)}</ul></Part>
+  <Part title={c.pilotTitle} band>
+    <div class="prose">
+      <p>{c.pilot}</p>
+      <p class="links"><a href={`${site.invoiceRepo}/blob/main/docs/customer-delivery.md`} hreflang="en">{c.pilotLink}</a></p>
+    </div>
+  </Part>
+  <Part title={c.nextTitle}><ul class="prose next">{c.next.map((n) => <li>{n}</li>)}</ul></Part>
 </Base>
 
 <style>

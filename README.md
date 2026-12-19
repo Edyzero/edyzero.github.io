@@ -7,13 +7,14 @@ My portfolio: [edyzero.github.io](https://edyzero.github.io/), in English and [S
 Each case study has something to try:
 
 - [Invoice Intelligence AI](https://edyzero.github.io/work/invoice-intelligence/) lets you edit an invoice and see which checks catch it.
+- [Strata LLMOps Gateway](https://edyzero.github.io/work/llmops-routing-gateway/) compares four routing policies and replays recorded OpenTelemetry traces for a normal request, a cache hit and a simulated provider outage.
 - [Public Evidence Lab](https://edyzero.github.io/work/public-evidence-lab/) compares population records by year and shows four recorded model answers, three of them flawed.
 
 Three [guides](https://edyzero.github.io/guides/) answer questions I tested in those projects, such as when rules read an invoice better than a language model.
 
 ## How it is built
 
-It is a static [Astro](https://astro.build/) site in TypeScript and plain CSS. There is no UI framework, tracking, cookies or request to another server. The only scripts are the theme button, the moving shape on the home page, the invoice checks and the year picker. The pages read fine without them.
+It is a static [Astro](https://astro.build/) site in TypeScript and plain CSS. There is no UI framework, tracking, cookies or request to another server. The only scripts are the theme button, the moving shape on the home page, the invoice checks, the Strata selectors and the year picker. The pages read fine without them.
 
 | Path | What is there |
 |---|---|
@@ -63,6 +64,19 @@ npm run test:chromium
 ```
 
 After changing the home page, run `npm run build` and then `npm run images` to redraw the preview images that appear when the site is shared. The same command prints the résumé page to the résumé PDF, so the two always match.
+
+## Reproduce the Strata case study
+
+The benchmark comes from [the original 76 generation tasks](https://github.com/Edyzero/llmops-routing-gateway/blob/6ee0655/reports/pareto_benchmark.md). The policy comparison uses recorded local inference and simulated token costs. [The independent audit](https://github.com/Edyzero/llmops-routing-gateway/blob/6ee0655/research/replication/README.md) documents how formatting affects scores.
+
+The interactive waterfall uses three requests to a separate, in-memory FastAPI instance with a synthetic upstream. No service is contacted while viewing the page. To refresh `src/data/strata.json`, start with a separate gateway checkout at `6ee0655`. From this site's root, replace the path below with the gateway directory.
+
+```sh
+uv sync --project ../llmops-routing-gateway/backend --frozen --python 3.12
+uv run --project ../llmops-routing-gateway/backend --no-sync python scripts/capture-strata.py ../llmops-routing-gateway
+```
+
+The capture records spans with the OS performance counter anchored to wall time for submillisecond resolution. Local durations vary. Check both translations and the résumé before accepting changed benchmark data.
 
 ## Add a guide
 

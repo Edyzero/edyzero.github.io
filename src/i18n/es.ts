@@ -227,14 +227,18 @@ export const es: Strings = {
       },
     },
     resultsAfter: [
-      "Ningún método gana por completo. La próxima versión debería usar primero las reglas y recurrir al modelo solo cuando no reconozcan el diseño.",
+      "La tabla compara los dos métodos originales. Repetí la prueba con las reglas corregidas y las 100 facturas, incluidas las 25 que necesitaron OCR. Cuando faltaba un importe, probé a pedírselo al modelo local. Los aciertos subieron de 279 a 296 de 304 importes. A las dos versiones se les escapó una factura sin número.",
       "Ambos dejaron pasar una factura con problemas, y por eso el último paso es una persona. Con los campos correctos, las validaciones detectaron todos los errores introducidos y no dieron falsas alarmas. Los fallos que quedan vienen de la lectura de la página.",
     ],
+    hybridLink: "Ver los 100 casos de la segunda prueba",
+    pilotTitle: "Simulación de una prueba piloto",
+    pilot: "¿Cómo decidiría un equipo de cuentas por pagar si le conviene la herramienta? Diseñé una prueba con facturas sintéticas, criterios de revisión y un plan para volver al proceso manual. Es un ejercicio de planificación sin clientes reales.",
+    pilotLink: "Leer el caso simulado en inglés",
     brokeTitle: "Dos cosas que fallaron",
     broke: [
       {
         name: "Un proveedor llamado Nordic se convirtió en la factura “rdic”",
-        text: "El patrón que busca “Invoice No” también coincidía con el inicio de “INVOICE Nordic Fiber Optics”. La aplicación leyó “rdic” como número de factura. Corregí el patrón y añadí una prueba para cada error de diseño que encontré. En los 75 PDF digitales del conjunto de prueba, la puntuación F1 subió de 93.9% a 96.1%. Aún no he repetido la prueba con los 25 documentos escaneados.",
+        text: "El patrón que busca “Invoice No” también coincidía con el inicio de “INVOICE Nordic Fiber Optics”. La aplicación leyó “rdic” como número de factura. Corregí el patrón y añadí una prueba para cada error de diseño que encontré. En los 75 PDF digitales del conjunto de prueba, la puntuación F1 subió de 93.9% a 96.1%.",
       },
       {
         name: "El modelo omitía la mayoría de los campos",
@@ -243,9 +247,9 @@ export const es: Strings = {
     ],
     nextTitle: "Qué haría después",
     next: [
-      "Crear la versión que usa primero las reglas y medirla con un diseño que yo no haya visto.",
+      "Medir el método que aplica primero las reglas con un formato de proveedor nuevo.",
       "Probar con facturas reales. Las sintéticas son más limpias.",
-      "Añadir inicio de sesión, una cola de tareas y detección de malware antes de que la use otra persona.",
+      "Detectar software malicioso antes de aceptar documentos externos.",
     ],
     reports: "Resultados completos y método",
   },
@@ -313,6 +317,11 @@ export const es: Strings = {
       "Una versión anterior obtuvo más aciertos, 106 de 120, pero cuatro intentos fallaron a mitad del proceso. La nueva no tuvo fallos de ese tipo y rechazó más preguntas que podía responder: 16, frente a 10.",
       "Acertar el tipo no significa dar una respuesta correcta. Las cuatro respuestas de arriba muestran lo que oculta la puntuación.",
     ],
+    qualityTitle: "¿Cuántas respuestas fueron completas?",
+    quality: "Un asistente de IA revisó el primer intento en 38 preguntas que el modelo debía poder contestar. Consideró correctas 27 de las 30 respuestas. Ocho preguntas quedaron sin contestar. Solo 17 de los 38 intentos cubrieron toda la pregunta. Falta la evaluación de revisores independientes.",
+    qualityLink: "Consultar la evaluación del asistente",
+    search: "También probé la búsqueda con preguntas sobre población e informes financieros. Con BM25, la búsqueda por palabras clave encontró todos los documentos necesarios entre los primeros cinco fragmentos en las 50 preguntas. La búsqueda híbrida lo logró en 49. Aun con el documento correcto, el modelo puede interpretar mal el texto.",
+    searchLink: "Comparar los cuatro métodos de búsqueda",
     recordedTitle: "Cuatro respuestas registradas",
     recordedIntro: "Cada una es el primer intento del modelo. Las preguntas y las citas están en inglés, como en el registro original.",
     recorded: [
@@ -348,7 +357,7 @@ export const es: Strings = {
     nextTitle: "Qué haría después",
     next: [
       "Pedir a personas que no hayan visto estos resultados que escriban preguntas nuevas y califiquen las respuestas. Las actuales se escribieron con un asistente de IA y nadie independiente las ha revisado.",
-      "Medir si la fuente respalda cada afirmación, además del tipo de respuesta.",
+      "Pedir a dos personas que comprueben por separado qué afirmaciones respaldan las citas.",
       "Reducir los rechazos injustificados sin dejar pasar respuestas sin respaldo.",
     ],
     reports: "Resultados completos y método",
@@ -399,9 +408,9 @@ export const es: Strings = {
         ],
       },
       {
-        name: "TopCut, editor de video para Android en desarrollo",
+        name: "Strata LLMOps Gateway",
         points: [
-          "Desarrollé la vista previa multipista, la superposición de imágenes y la mezcla de audio. Probé ediciones de la línea de tiempo, secuencias de deshacer y rehacer, y la precisión de fotogramas al exportar.",
+          "Desarrollé un selector de modelos con trazas de OpenTelemetry y pruebas de regresión en CI. En 76 tareas con un límite de 256 tokens, redujo la mediana de 3.99 s con R1 a 1.04 s.",
         ],
       },
     ],

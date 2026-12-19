@@ -1,6 +1,18 @@
 # Test results and known gaps
 
-Measured on December 19, 2026, on a Mac, from the built site.
+## Strata and the updated case studies
+
+On Windows, Astro reported no errors, warnings or hints. All 95 Chromium tests passed. The three Strata checks also passed in Firefox and WebKit. The tests exercise policy selection, recorded traces, both languages and keyboard use in high contrast.
+
+The visual review covered English and Spanish at 390 and 1440 pixels in light and dark themes.
+
+1. Checked the project order and the Strata chart on the home page. The title now names the result, and the caption gives the 76-task denominator and the failure on math.
+2. Checked the comparison table and waterfall. The controls distinguish simulated prices from measured latency. The trace labels identify retries and the backup call. The case study now links to the separate 12-task follow-up.
+3. Checked the full case studies, guide, home page and résumé after updating the evidence links. The invoice case distinguishes the baseline from the full OCR rerun. The evidence case identifies the assistant review. No further layout changes were needed.
+
+## Earlier measurements
+
+The following Mac checks and performance figures predate the Strata page.
 
 ## Automated tests
 
@@ -56,4 +68,4 @@ The guides were added and reviewed after these three passes. That review fixed w
 - The moving shape ran at 59 frames a second here, and at 31 with the processor slowed four times.
 - On a 320 pixel screen, the Spanish results table in the evidence case study scrolls sideways inside its own box.
 - The invoice demo is a small copy of the Python rules. If those change, `src/scripts/checks.ts` has to change too.
-- The invoice results come from version 1 of the rules. The newer version has only been measured on the 75 digital PDFs.
+- The invoice comparison table preserves the original version 1 run. The [follow-up](https://github.com/Edyzero/invoice-intelligence-ai/blob/main/reports/hybrid.json) uses updated rules on 100 re-rendered cases.

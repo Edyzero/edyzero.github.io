@@ -6,6 +6,7 @@ export const site = {
   github: "https://github.com/Edyzero",
   linkedin: "https://www.linkedin.com/in/edyderosas/",
   resumePdf: "/Edy-De-Rosas-Resume.pdf",
+  strataRepo: "https://github.com/Edyzero/llmops-routing-gateway",
   invoiceRepo: "https://github.com/Edyzero/invoice-intelligence-ai",
   evidenceRepo: "https://github.com/Edyzero/public-evidence-lab",
 } as const;
@@ -16,6 +17,7 @@ export type Lang = "en" | "es";
 export const paths = {
   home: "/",
   invoice: "/work/invoice-intelligence/",
+  strata: "/work/llmops-routing-gateway/",
   evidence: "/work/public-evidence-lab/",
   resume: "/resume/",
   guides: "/guides/",

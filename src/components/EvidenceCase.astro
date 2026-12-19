@@ -58,7 +58,16 @@ const related = (await guides(lang)).find((g) => g.project === "evidence")!;
     <div class="prose after">{c.resultsAfter.map((p) => <p>{p}</p>)}<p class="links"><a href={`${site.evidenceRepo}/blob/main/docs/evaluation.md`}>{c.reports}</a><a href={related.href}>{related.title}</a></p></div>
   </Part>
 
-  <Part title={c.nextTitle}><ul class="prose next">{c.next.map((n) => <li>{n}</li>)}</ul></Part>
+  <Part title={c.qualityTitle}>
+    <div class="prose">
+      <p>{c.quality}</p>
+      <p class="links"><a href={`${site.evidenceRepo}/blob/main/reports/quality-review.json`} hreflang="en">{c.qualityLink}</a></p>
+      <p>{c.search}</p>
+      <p class="links"><a href={`${site.evidenceRepo}/blob/main/reports/retrieval-comparison.json`} hreflang="en">{c.searchLink}</a></p>
+    </div>
+  </Part>
+
+  <Part title={c.nextTitle} band><ul class="prose next">{c.next.map((n) => <li>{n}</li>)}</ul></Part>
 </Base>
 
 <style>

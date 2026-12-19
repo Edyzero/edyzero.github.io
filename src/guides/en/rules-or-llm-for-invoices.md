@@ -39,7 +39,7 @@ Mostly by leaving fields empty. On one invoice with a sidebar it returned no dat
 |---|---|---|
 | Rules | You know the layouts, and volume or speed matters | A new label can hide a value |
 | Language model | Layouts vary and you can’t predict them | Empty fields, longer waits |
-| Rules first, then the model | Most layouts are known and some are new | More to test. I haven’t measured it yet |
+| Rules first, then the model | Most layouts are known and some are new | Check that the model assigns each amount to the right field |
 | Model that reads the image | The layout carries meaning that plain text loses | I haven’t tested one. Check where the documents are sent |
 
 ## What should stay out of the model’s hands?
@@ -50,6 +50,6 @@ Reading errors still matter. With each method, one problem invoice out of 100 wa
 
 ## What can’t this test tell you?
 
-The invoices are synthetic, which makes them cleaner than real ones. I compared one model with one set of rules. I have since improved the rules, but I’ve only measured the new version on the 75 digital PDFs, where its score rose from 93.9% to 96.1%.
+The invoices are synthetic, which makes them cleaner than real ones. I compared one model with one set of rules. After I improved the rules, their F1 score on the 75 digital PDFs rose from 93.9% to 96.1%. In a [follow-up on all 100 cases](https://github.com/Edyzero/invoice-intelligence-ai/blob/main/docs/model-evaluation.md#6-local-fallback), asking the model for missing amounts helped, but the system still missed an invoice with no number.
 
 Before you choose, set aside some of your own documents, including a layout nobody has looked at, and run both.

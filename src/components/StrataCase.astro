@@ -1,0 +1,171 @@
+---
+import Base from "../layouts/Base.astro";
+import CaseHead from "./CaseHead.astro";
+import Part from "./Part.astro";
+import StrataChart from "./StrataChart.astro";
+import { projectSchema } from "../schema";
+import { site, type Lang } from "../site";
+import { t } from "../i18n";
+import { strata } from "../i18n/strata";
+import { policies, traces } from "../data/strata.json";
+
+const { lang } = Astro.props as { lang: Lang };
+const s = strata[lang];
+const { ui } = t(lang);
+const jsonLd = projectSchema(lang, "strata", { name: s.title, description: s.description, repository: site.strataRepo, languages: ["Python", "TypeScript"] });
+const urls = `${site.strataRepo}/blob/6ee0655`;
+const policiesById = policies.map((p) => {
+  const id = p.id as keyof typeof s.names;
+  return {
+    id, name: s.names[id], detail: s.descriptions[id],
+    outcomes: [`${p.json + p.code + p.math} / 76`, `${Math.round(p.p50)} ms`, `${Math.round(p.p95)} ms`, `$${p.usd.toFixed(4)}`],
+  };
+});
+const columns = [s.passed, s.median, s.p95, s.price];
+const examples = traces.map(({ scenario, spans }) => {
+  const key = scenario as keyof typeof s.scenarios;
+  const total = spans.find((span) => span.stage === "gateway.request")!.ms;
+  let call = 0;
+  const timeline = spans.filter((x) => x.stage !== "gateway.request").map((x) => ({
+    ...x,
+    label: key === "outage" && x.stage === "upstream.invoke"
+      ? s.attempts[call++]
+      : s.stage[x.stage as keyof typeof s.stage],
+  }));
+  return { key, label: s.scenarios[key], summary: s.outcomes[key], total, timeline };
+});
+---
+
+<Base lang={lang} page="strata" title={`${s.title}, Edy De Rosas`} description={s.description} jsonLd={jsonLd}>
+  <CaseHead title={s.title} lede={s.lede} facts={s.facts}><a href={site.strataRepo}>{ui.code}</a></CaseHead>
+  <Part title={s.compare} intro={s.intro} wide>
+    <div class="comparison">
+      <StrataChart lang={lang} />
+      <div class="picker">
+        <label hidden>
+          {s.policy}
+          <select>
+            {policiesById.map((p) => <option value={p.id} selected={p.id === "learned_cascade_router"}>{p.name}</option>)}
+          </select>
+        </label>
+        <div role="status" aria-atomic="true">
+          {policiesById.map((p) => (
+            <div data-choice={p.id} hidden={p.id !== "learned_cascade_router"}>
+              <h3 class="visually-hidden">{p.name}</h3>
+              <dl>
+                {p.outcomes.map((x, i) => <div><dt>{columns[i]}</dt><dd>{x}</dd></div>)}
+              </dl>
+              <p>{p.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+    <details>
+      <summary>{s.all}</summary>
+      <div class="scroll" tabindex="0" role="region" aria-label={s.all}>
+        <table class="ledger">
+          <thead><tr><th scope="col">{s.policy}</th>{columns.map((c) => <th scope="col" class="num">{c}</th>)}</tr></thead>
+          <tbody>
+            {policiesById.map((p) => <tr><th scope="row">{p.name}</th>{p.outcomes.map((x) => <td class="num">{x}</td>)}</tr>)}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <div class="prose after">
+      <p>{s.caveat}</p>
+      <p class="links"><a href={`${urls}/reports/pareto_benchmark.md`} hreflang="en">{s.report}</a></p>
+    </div>
+  </Part>
+  <Part title={s.traceTitle} intro={s.traceIntro} band wide>
+    <div class="picker trace">
+      <div>
+        <p class="lede">{s.prompt}</p>
+        <label hidden>
+          {s.scenario}
+          <select>
+            {examples.map((r) => <option value={r.key}>{r.label}</option>)}
+          </select>
+        </label>
+        <p class="links"><a href={`${site.github}/edyzero.github.io/blob/main/src/data/strata.json`}>{s.traceSource}</a></p>
+      </div>
+      <div role="status" aria-atomic="true">
+        {examples.map((r) => (
+          <div data-choice={r.key} hidden={r.key !== "normal"}>
+            <h3 class="visually-hidden">{r.label}</h3>
+            <p class="total"><span>{s.total}</span><strong>{r.total.toFixed(2)} ms</strong></p>
+            <ol class="timeline">
+              {r.timeline.map((x) => (
+                <li>
+                  <span>{x.label}</span>
+                  <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 5H100" />
+                    <rect x={100 * x.start / r.total} width={100 * x.ms / r.total} height="10" />
+                  </svg>
+                  <span>{x.ms.toFixed(3)} ms</span>
+                </li>
+              ))}
+            </ol>
+            <p>{r.summary}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Part>
+  <Part title={s.errors}>
+    <div class="prose">
+      <p>{s.miss}</p>
+      <p>{s.limits}</p>
+      <p class="links"><a href={`${urls}/research/replication/README.md`} hreflang="en">{s.audit}</a></p>
+      <p>{s.next}</p>
+      <p class="links"><a href={`${site.strataRepo}/blob/main/reports/transfer.md`} hreflang="en">{s.transfer}</a></p>
+    </div>
+  </Part>
+</Base>
+
+<script>
+  for (const picker of document.querySelectorAll<HTMLElement>(".picker")) {
+    const select = picker.querySelector("select")!;
+    const show = () => {
+      for (const choice of picker.querySelectorAll<HTMLElement>("[data-choice]")) {
+        choice.hidden = choice.dataset.choice !== select.value;
+      }
+    };
+    select.addEventListener("change", show);
+    picker.querySelector("label")!.hidden = false;
+    show();
+  }
+</script>
+
+<style>
+  @import "../styles/case.css";
+  .comparison, .trace { margin-block: var(--space-7) var(--space-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7) var(--space-8); }
+  label { display: grid; font-weight: 640; margin-bottom: var(--space-4); gap: var(--space-2); }
+  select { width: 100%; min-height: 3rem; padding: var(--space-2); border: 1px solid var(--ink-soft); background: var(--paper); cursor: pointer; border-radius: var(--radius); }
+  dl, .timeline, .total { font-variant-numeric: tabular-nums; margin-bottom: var(--space-4); }
+  dl > div, .total { display: flex; justify-content: space-between; gap: var(--space-2); padding: var(--space-2) var(--space-3); flex-wrap: wrap; }
+  dl > div:nth-child(odd) { background: var(--band); }
+  dd, summary { font-weight: 640; }
+  summary { min-height: 2.75rem; cursor: pointer; padding-block: var(--space-2); }
+  details { border-block: 1px solid var(--line); }
+  .scroll { margin: var(--space-3) var(--space-1) var(--space-5); }
+  .trace .lede { margin-bottom: var(--space-5); font-weight: 640; }
+  .total { background: var(--band-strong); align-items: baseline; }
+  .total strong { font-size: var(--size-3); }
+  .timeline { list-style: none; }
+  .timeline li { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr) 6rem; align-items: center; gap: var(--space-2); font-size: var(--size-small); padding: var(--space-2) var(--space-3); }
+  .timeline span:last-child { text-align: right; }
+  svg { width: 100%; height: 0.8rem; }
+  path { stroke: var(--line); vector-effect: non-scaling-stroke; }
+  rect { fill: var(--series-a); stroke: var(--series-a); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  @media (max-width: 44rem) {
+    .timeline li { grid-template-columns: minmax(0,1fr) auto; }
+    .timeline svg { grid-row: 2; grid-column: 1 / -1; }
+    .timeline span { overflow-wrap: anywhere; }
+    .ledger th[scope="row"] { min-width: 9rem; }
+  }
+  @media (min-width: 62rem) {
+    .comparison { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
+    .trace { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); }
+  }
+</style>

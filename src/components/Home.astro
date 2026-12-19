@@ -2,6 +2,8 @@
 import Base from "../layouts/Base.astro";
 import InvoiceFigure from "./InvoiceFigure.astro";
 import Sculpture from "./Sculpture.astro";
+import StrataChart from "./StrataChart.astro";
+import { strata } from "../i18n/strata";
 import Crossover from "./Crossover.astro";
 import ClaimCheck from "./ClaimCheck.astro";
 import GuideList from "./GuideList.astro";
@@ -10,6 +12,7 @@ import { homeSchema } from "../schema";
 import { href, site, type Lang } from "../site";
 import { t } from "../i18n";
 const { lang } = Astro.props as { lang: Lang };
+const s = strata[lang];
 const { home: h, ui, meta } = t(lang);
 ---
 
@@ -42,6 +45,17 @@ const { home: h, ui, meta } = t(lang);
       <div class="show"><InvoiceFigure lang={lang} /></div>
       <p class="text compare">{h.invoice.body[1]}</p>
       <div class="show"><Crossover lang={lang} /></div>
+    </section>
+
+    <section class="wrap section project gateway">
+      <div class="text prose">
+        <h3 class="name">{s.title}</h3>
+        <p class="finding">{s.finding}</p>
+        <p>{s.summary}</p>
+        <p class="links"><a href={href(lang, "strata")}>{s.try}</a><a href={site.strataRepo}>{ui.code}</a></p>
+        <p class="small soft">{s.built}</p>
+      </div>
+      <div class="show"><StrataChart lang={lang} /></div>
     </section>
 
     <section class="wrap section project stacked">
@@ -139,6 +153,7 @@ const { home: h, ui, meta } = t(lang);
   .jobs p.soft { margin-block: var(--space-1) var(--space-2); }
   .show > .links { margin-top: var(--space-5); }
 
+  .gateway { border-bottom: 1px solid var(--line); }
   .stacked .text { display: grid; gap: var(--space-5) var(--space-7); margin-bottom: var(--space-7); }
   .after { margin-top: var(--space-5); }
 

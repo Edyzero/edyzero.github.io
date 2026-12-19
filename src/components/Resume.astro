@@ -1,8 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
-import { site, type Lang } from "../site";
+import { href, site, type Lang } from "../site";
 import { t } from "../i18n";
 const { lang } = Astro.props as { lang: Lang };
+const cases = ["invoice", "evidence", "strata"] as const;
 const { resume: r, meta } = t(lang);
 ---
 
@@ -26,7 +27,7 @@ const { resume: r, meta } = t(lang);
     </section>
     <section>
       <h2>{r.projectsTitle}</h2>
-      <div>{r.projects.map((p) => <div class="entry"><h3>{p.name}</h3><ul>{p.points.map((x) => <li>{x}</li>)}</ul></div>)}</div>
+      <div>{r.projects.map((p, i) => <div class="entry"><h3><a href={site.url + href(lang, cases[i]!)}>{p.name}</a></h3><ul>{p.points.map((x) => <li>{x}</li>)}</ul></div>)}</div>
     </section>
     <section>
       <h2>{r.skillsTitle}</h2>

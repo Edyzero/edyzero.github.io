@@ -39,7 +39,7 @@ Sobre todo, dejó campos vacíos. En una factura con columna lateral no devolvi�
 |---|---|---|
 | Reglas | Conoces los diseños e importa el volumen o la velocidad | Un rótulo nuevo puede ocultar un valor |
 | Modelo de lenguaje | Los diseños varían y no puedes preverlos | Campos vacíos y más espera |
-| Primero reglas, luego el modelo | Conoces la mayoría de los diseños, pero llegan algunos nuevos | Hay más que probar. Todavía no lo he medido |
+| Primero reglas, luego el modelo | Conoces la mayoría de los diseños, pero llegan algunos nuevos | Comprueba que el modelo asigne cada importe al campo correcto |
 | Modelo que lee la imagen | El diseño aporta información que se pierde en el texto | No he probado ninguno. Revisa adónde se envían los documentos |
 
 ## ¿Qué no debe decidir el modelo?
@@ -50,6 +50,6 @@ Los errores de lectura siguen importando. Con cada método, una factura con prob
 
 ## ¿Qué no demuestra esta prueba?
 
-Las facturas son sintéticas y, por eso, más limpias que las reales. Comparé un solo modelo con un solo conjunto de reglas. Después mejoré las reglas, pero solo he medido la nueva versión con los 75 PDF digitales, donde la puntuación subió de 93.9% a 96.1%.
+Las facturas son sintéticas y, por eso, más limpias que las reales. Comparé un solo modelo con un solo conjunto de reglas. Al mejorar las reglas, la puntuación F1 en los 75 PDF digitales subió de 93.9% a 96.1%. En una [segunda prueba con los 100 casos](https://github.com/Edyzero/invoice-intelligence-ai/blob/main/docs/model-evaluation.md#6-local-fallback), pedirle al modelo los importes que faltaban ayudó, pero se le siguió escapando una factura sin número.
 
 Antes de elegir, aparta algunos documentos tuyos, incluido un diseño que nadie haya revisado, y prueba los dos métodos.

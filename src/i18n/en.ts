@@ -226,14 +226,18 @@ export const en = {
       },
     },
     resultsAfter: [
-      "Neither method wins outright. The next version should use rules first and call the model only when the rules can’t read the layout.",
+      "The table compares the two original methods. I then reran all 100 cases, including 25 scans, with updated rules. When an amount was missing, I tried calling the local model. Correct amounts rose from 279 to 296 out of 304. Both versions still missed an invoice with no number.",
       "Both let one problem invoice through, which is why the last step is a person. When the fields were correct, the checks caught every planted error and raised no false alarms, so the remaining mistakes come from reading the page.",
     ],
+    hybridLink: "Inspect the 100 follow-up cases",
+    pilotTitle: "A simulated customer rollout",
+    pilot: "How would an accounts payable team decide whether to use this tool? I mapped a trial with synthetic invoices, review criteria and a way to return to manual processing. This is a planning exercise. No customer took part.",
+    pilotLink: "Read the simulated engagement",
     brokeTitle: "Two things that broke",
     broke: [
       {
         name: "A vendor named Nordic became invoice “rdic”",
-        text: "The pattern that looks for “Invoice No” also matched the start of “INVOICE Nordic Fiber Optics”. The app read the invoice number as “rdic”. I fixed the pattern and added a test for each layout bug I found. On the 75 digital PDFs in the test set, the F1 score rose from 93.9% to 96.1%. I haven’t rerun the 25 scans with the new rules.",
+        text: "The pattern that looks for “Invoice No” also matched the start of “INVOICE Nordic Fiber Optics”. The app read the invoice number as “rdic”. I fixed the pattern and added a test for each layout bug I found. On the 75 digital PDFs in the test set, the F1 score rose from 93.9% to 96.1%.",
       },
       {
         name: "The model skipped most of the fields",
@@ -242,9 +246,9 @@ export const en = {
     ],
     nextTitle: "What I’d do next",
     next: [
-      "Build the version that uses rules first, then measure it on a layout I haven’t looked at.",
+      "Measure the rules-first fallback on a new supplier layout.",
       "Test with real invoices. Synthetic ones are cleaner.",
-      "Add sign-in, a job queue and malware scanning before anyone else uses it.",
+      "Scan uploads for malware before accepting outside documents.",
     ],
     reports: "Full results and method",
   },
@@ -312,6 +316,11 @@ export const en = {
       "An earlier version scored higher, 106 of 120, but four attempts failed partway. The newer one had no failures of that kind and refused more questions it could have answered: 16, up from 10.",
       "A matching type isn’t a correct answer. The four recorded answers above show what the score hides.",
     ],
+    qualityTitle: "How much did the answers cover?",
+    quality: "An AI assistant reviewed the first attempt on 38 questions the model should have answered. It judged 27 of 30 returned answers factually correct. Eight questions went unanswered. Only 17 of the 38 attempts covered the whole question. Independent human review is still open.",
+    qualityLink: "Check the assistant’s judgments",
+    search: "I also tested retrieval on population questions and financial filings. Plain keyword search with BM25 found every required document in the first five passages for all 50 questions. Hybrid search did so for 49. Finding the right document still leaves the model responsible for reading it correctly.",
+    searchLink: "Compare the four retrieval methods",
     recordedTitle: "Four recorded answers",
     recordedIntro: "Each is the model’s first attempt, quoted from the saved run.",
     recorded: [
@@ -347,7 +356,7 @@ export const en = {
     nextTitle: "What I’d do next",
     next: [
       "Have people who haven’t seen these results write new questions and grade the answers. The current questions were written with an AI assistant, and nobody independent has checked them.",
-      "Score whether the source supports each claim, as well as the type of response.",
+      "Have two reviewers independently check which claims the cited passages support.",
       "Reduce false refusals without letting unsupported answers through.",
     ],
     reports: "Full results and method",
@@ -398,9 +407,9 @@ export const en = {
         ],
       },
       {
-        name: "TopCut, Android video editor in development",
+        name: "Strata LLMOps Gateway",
         points: [
-          "Developed multitrack previews, picture-in-picture compositing and audio mixing. Tested timeline edits, undo and redo sequences, and frame accuracy during export.",
+          "Built a model router with OpenTelemetry traces and regression tests in CI. On 76 tasks, learned routing cut median inference from 3.99 s to 1.04 s versus R1 at a 256-token cap.",
         ],
       },
     ],

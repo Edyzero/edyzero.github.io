@@ -1,0 +1,50 @@
+---
+import type { Lang } from "../site";
+import { strata } from "../i18n/strata";
+import { policies } from "../data/strata.json";
+const { lang } = Astro.props as { lang: Lang };
+const s = strata[lang];
+---
+
+<figure>
+  <figcaption>{s.chartTitle}</figcaption>
+  <ul>
+    {policies.map((p) => (
+      <li>
+        <span>{s.names[p.id as keyof typeof s.names]}</span>
+        <svg viewBox="0 0 76 10" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 5 H76" />
+          <rect width={p.json} height="10" class="tickets" />
+          <rect x={p.json} width={p.code} height="10" class="code" />
+        </svg>
+        <strong>{p.json + p.code + p.math}</strong>
+        <span class="visually-hidden">{s.tasks[0]} {p.json}, {s.tasks[1]} {p.code}, {s.tasks[2]} {p.math}</span>
+      </li>
+    ))}
+  </ul>
+  <div class="legend small" aria-hidden="true">
+    <span class="tickets">{s.tasks[0]}</span>
+    <span class="code">{s.tasks[1]}</span>
+  </div>
+  <p class="soft small">{s.chartNote}</p>
+</figure>
+
+<style>
+  figure { font-variant-numeric: tabular-nums; }
+  figcaption { font-weight: 640; margin-bottom: var(--space-4); }
+  ul { list-style: none; }
+  li { display: grid; grid-template-columns: 31% minmax(0,1fr) auto; align-items: center; gap: var(--space-3); padding-block: var(--space-3); line-height: 1.35; overflow-wrap: anywhere; }
+  li + li { border-top: 1px solid var(--line); }
+  svg { width: 100%; height: 1.25rem; }
+  path { stroke: var(--line); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .tickets { --color: var(--series-a); }
+  .code { --color: var(--series-b); }
+  rect { fill: var(--color); }
+  strong { font-size: var(--size-3); }
+  .legend { display: flex; gap: var(--space-4); flex-wrap: wrap; margin-block: var(--space-3); }
+  .legend span::before { content: ""; display: inline-block; width: 1rem; height: 0.75rem; margin-right: var(--space-2); background: var(--color); }
+  @media (max-width: 33rem) {
+    li { grid-template-columns: minmax(0,1fr) auto; row-gap: var(--space-1); }
+    svg { grid-row: 2; grid-column: 1 / -1; }
+  }
+</style>
