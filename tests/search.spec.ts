@@ -54,6 +54,11 @@ test("guides are reachable from the menu and the home page", async ({ page }) =>
   await expect(nav.getByRole("link", { name: en.ui.guides })).toHaveAttribute("aria-current", "true");
 });
 
+test("Google can confirm who owns the site", async ({ request }) => {
+  const file = readdirSync(dir("public")).find((f) => /^google[0-9a-f]+\.html$/.test(f))!;
+  expect(await (await request.get(`/${file}`)).text()).toContain(`google-site-verification: ${file}`);
+});
+
 test("crawlers are allowed, every page is in the sitemap and the IndexNow key is served", async ({ request }) => {
   const robots = await (await request.get("/robots.txt")).text();
   for (const bot of ["*", "Bingbot", "OAI-SearchBot", "PerplexityBot", "Claude-SearchBot"]) expect(robots).toContain(`User-agent: ${bot}`);

@@ -22,6 +22,7 @@ Then look at the changed page in a browser at 390 and 1440 pixels wide, in both 
 - **Red and green mean wrong and right.** Never use them for decoration or for a chart series.
 - **`src/scripts/checks.ts` mirrors `invoice-intelligence-ai`.** Change it only when the Python rules change.
 - **The résumé PDF is printed from the résumé page** by `npm run images`. Edy approves changes to either one.
+- **Keep `public/google*.html`.** Google Search Console reads it to confirm who owns the site.
 - **No third-party requests.** Fonts, images and scripts are served from this site, and a test enforces it.
 
 ## Skills
