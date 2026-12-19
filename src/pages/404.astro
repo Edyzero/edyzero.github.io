@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+import { en } from "../i18n/en";
+import { es } from "../i18n/es";
+---
+
+<Base lang="en" title={en.meta.notFoundTitle} description={en.meta.notFoundDescription}>
+  <section class="wrap">
+    <h1>{en.notFound.title}</h1>
+    <p class="lede">{en.notFound.text}</p>
+    <p class="links"><a class="button" href="/">{en.notFound.link}</a></p>
+    <p lang="es">{es.notFound.title}. <a href="/es/">{es.notFound.link}</a></p>
+  </section>
+</Base>
+
+<style>
+  section { padding-block: var(--space-9); display: grid; gap: var(--space-5); }
+</style>

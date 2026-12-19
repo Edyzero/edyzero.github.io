@@ -1,0 +1,23 @@
+---
+interface Props { title: string; lede: string; facts: string[][] }
+const { title, lede, facts } = Astro.props;
+---
+
+<header class="wrap">
+  <div class="text">
+    <h1>{title}</h1>
+    <p class="lede">{lede}</p>
+    <div class="links"><slot /></div>
+  </div>
+  <dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+</header>
+
+<style>
+  header { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6) var(--space-8); padding-block: clamp(2rem, 5vw, 5rem) 0; }
+  .lede { max-width: 32rem; margin-top: var(--space-4); }
+  .links { margin-top: var(--space-4); }
+  dl { display: grid; gap: var(--space-4); align-content: start; line-height: 1.5; }
+  dt { font-weight: 640; }
+  dd { color: var(--ink-soft); max-width: 30rem; }
+  @media (min-width: 62rem) { header { grid-template-columns: 8fr 5fr; } dl { padding-top: 0.75rem; } }
+</style>

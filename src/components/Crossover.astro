@@ -1,0 +1,49 @@
+---
+/** Slope chart: F1 for both methods on all invoices and on the layout neither had seen. */
+import type { Lang } from "../site";
+import { t } from "../i18n";
+import { f1 } from "../data/benchmark";
+const { lang } = Astro.props as { lang: Lang };
+const c = t(lang).home.chart;
+const [top, bottom, lo, hi] = [26, 226, 84, 95];
+const y = (v: number) => top + ((hi - v) / (hi - lo)) * (bottom - top);
+const [x0, x1] = [150, 410];
+const series = [
+  { id: "rules", name: c.rules, a: f1.all.rules, b: f1.newLayout.rules },
+  { id: "model", name: c.model, a: f1.all.model, b: f1.newLayout.model },
+];
+const pct = (v: number) => `${v.toFixed(1)}%`;
+---
+
+<figure>
+  <figcaption>{c.title}</figcaption>
+  <svg viewBox="0 0 560 296" role="img" aria-label={c.alt}>
+    <path class="axis" d={`M${x0} ${top - 14}V${bottom + 22}M${x1} ${top - 14}V${bottom + 22}`} />
+    {series.map((s) => (
+      <g class={s.id}>
+        <path class="line" d={`M${x0} ${y(s.a)}L${x1} ${y(s.b)}`} />
+        <circle cx={x0} cy={y(s.a)} r="6" />
+        <circle cx={x1} cy={y(s.b)} r="6" />
+        <text x={x0 - 16} y={y(s.a)} text-anchor="end"><tspan class="value">{pct(s.a)}</tspan><tspan x={x0 - 16} dy="1.2em">{s.name}</tspan></text>
+        <text x={x1 + 16} y={y(s.b)}><tspan class="value">{pct(s.b)}</tspan><tspan x={x1 + 16} dy="1.2em">{s.name}</tspan></text>
+      </g>
+    ))}
+    <text class="end" x={x0} y="288" text-anchor="middle">{c.all}</text>
+    <text class="end" x={x1} y="288" text-anchor="middle">{c.newLayout}</text>
+  </svg>
+</figure>
+
+<style>
+  figcaption { font-weight: 640; margin-bottom: var(--space-4); }
+  svg { width: 100%; height: auto; overflow: visible; }
+  .axis { stroke: var(--line); stroke-width: 1; fill: none; }
+  .line { stroke-width: 2.5; stroke-linecap: round; }
+  .rules { --c: var(--series-a); }
+  .model { --c: var(--series-b); }
+  .line { stroke: var(--c); }
+  circle { fill: var(--c); stroke: var(--surface); stroke-width: 2; }
+  text { fill: var(--ink); font-size: 16px; }
+  .value { font-weight: 720; font-size: 19px; }
+  .end { fill: var(--ink-soft); }
+  @media (max-width: 44rem) { text { font-size: 23px; } .value { font-size: 26px; } }
+</style>

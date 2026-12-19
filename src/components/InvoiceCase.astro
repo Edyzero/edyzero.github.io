@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+import CaseHead from "./CaseHead.astro";
+import Part from "./Part.astro";
+import Shot from "./Shot.astro";
+import InvoiceDemo from "./InvoiceDemo.astro";
+import Crossover from "./Crossover.astro";
+import { benchmark } from "../data/benchmark";
+import review from "../assets/invoice-review.png";
+import { guides } from "../guides";
+import { projectSchema } from "../schema";
+import { site, type Lang } from "../site";
+import { t } from "../i18n";
+const { lang } = Astro.props as { lang: Lang };
+const { invoice: c, ui, meta } = t(lang);
+const rows = c.table.rows as Record<string, string>;
+const jsonLd = projectSchema(lang, "invoice", { name: c.title, description: meta.invoiceDescription, repository: site.invoiceRepo, languages: ["Python", "TypeScript"] });
+const related = (await guides(lang)).find((g) => g.project === "invoice")!;
+---
+
+<Base lang={lang} page="invoice" title={meta.invoiceTitle} description={meta.invoiceDescription} jsonLd={jsonLd}>
+  <CaseHead title={c.title} lede={c.lede} facts={c.facts}><a href={site.invoiceRepo}>{ui.code}</a></CaseHead>
+
+  <Part title={c.problemTitle}><div class="prose">{c.problem.map((p) => <p>{p}</p>)}</div></Part>
+
+  <Part title={c.demoTitle} intro={c.demoIntro} band wide><InvoiceDemo lang={lang} /></Part>
+
+  <Part title={c.howTitle}>
+    <div class="pairs">{c.how.map((h) => <div><h3>{h.name}</h3><p>{h.text}</p></div>)}</div>
+  </Part>
+  <Shot src={review} alt={c.shot.alt} caption={c.shot.caption} />
+
+  <Part title={c.resultsTitle} intro={c.results} band wide>
+    <div class="results">
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="bench">
+        <table class="ledger">
+          <caption id="bench" class="small soft">{c.table.caption}</caption>
+          <thead><tr><th scope="col">{c.table.measure}</th><th scope="col" class="num">{c.table.rules}</th><th scope="col" class="num">{c.table.model}</th></tr></thead>
+          <tbody>
+            {benchmark.map((r) => (
+              <tr><th scope="row">{rows[r.key]}</th><td class:list={["num", { best: r.best === "rules" }]}>{r.rules}</td><td class:list={["num", { best: r.best === "model" }]}>{r.model}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <Crossover lang={lang} />
+    </div>
+    <div class="prose after">{c.resultsAfter.map((p) => <p>{p}</p>)}<p class="links"><a href={`${site.invoiceRepo}/blob/main/docs/model-evaluation.md`}>{c.reports}</a><a href={related.href}>{related.title}</a></p></div>
+  </Part>
+
+  <Part title={c.brokeTitle}>
+    <div class="prose stories">{c.broke.map((b) => <div><h3>{b.name}</h3><p>{b.text}</p></div>)}</div>
+  </Part>
+
+  <Part title={c.nextTitle} band><ul class="prose next">{c.next.map((n) => <li>{n}</li>)}</ul></Part>
+</Base>
+
+<style>
+  @import "../styles/case.css";
+  .results { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7) var(--space-8); margin-top: var(--space-6); }
+  @media (min-width: 75rem) { .results { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); align-items: center; } }
+</style>

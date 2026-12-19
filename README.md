@@ -1,23 +1,86 @@
-# Edy De Rosas
+# edyzero.github.io
 
-[Portfolio](https://edyzero.github.io/) · [Español](https://edyzero.github.io/es.html)
+My portfolio: [edyzero.github.io](https://edyzero.github.io/), in English and [Spanish](https://edyzero.github.io/es/).
 
-A bilingual, static portfolio for applied AI, enterprise automation and independent software development. GitHub Pages serves the root of the main branch. There is no build step or API key.
+![Home page. My name and role are on the left. On the right is a fictional invoice with its subtotal, tax and amount due marked, and the amount due flagged in red because it is 285.75 euros too high.](docs/screenshots/home-desktop.webp)
 
-## Local preview
+The home page opens with an invoice that one of my projects caught asking for €285.75 too much. Each case study has something to try:
 
-Run `python -m http.server 8000 --bind 127.0.0.1` from the repository root and open [the preview](http://127.0.0.1:8000/).
+- [Invoice Intelligence AI](https://edyzero.github.io/work/invoice-intelligence/) lets you edit an invoice and see which checks catch it.
+- [Public Evidence Lab](https://edyzero.github.io/work/public-evidence-lab/) compares population records by year and shows four recorded model answers, three of them flawed.
 
-- `index.html` and `es.html` contain the English and Spanish pages.
-- `style.css` and `theme.js` handle responsive layout and theme preferences.
-- `sculpture.js` renders an interactive trefoil. Animation stops offscreen and respects reduced motion.
-- `lab.js` computes population differences in the browser and displays recorded excerpts from [Public Evidence Lab](https://github.com/Edyzero/public-evidence-lab).
-- The agent integration example is illustrative. It has no access to employer systems.
+Three [guides](https://edyzero.github.io/guides/) answer questions I tested in those projects, such as when rules read an invoice better than a language model.
 
-## Sources
+## How it is built
 
-The [population snapshot](https://github.com/Edyzero/public-evidence-lab/tree/main/third_party/worldbank-population) derives from World Bank World Development Indicators, SP.POP.TOTL. The chart selects India and China from 2000 to 2024 and computes the difference. Underlying sources include UN Population Division, national statistical offices, Eurostat and UN Statistics Division. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and [additional terms](https://datacatalog.worldbank.org/public-licenses) apply. No endorsement implied.
+It is a static [Astro](https://astro.build/) site in TypeScript and plain CSS. There is no UI framework, tracking, cookies or request to another server. The only scripts are the theme button, the invoice checks and the year picker. The pages read fine without them.
 
-The [recorded examples](https://github.com/Edyzero/public-evidence-lab/blob/main/reports/release-evaluation.md) use Llama 3.2. The Spanish page preserves the original generated English text. The English résumé is available on both pages.
+| Path | What is there |
+|---|---|
+| `src/i18n/` | All text. `es.ts` must match the shape of `en.ts`, or the type check fails |
+| `src/guides/` | The guides, one Markdown file per language |
+| `src/site.ts` | Contact links and page addresses |
+| `src/schema.ts` | The record that tells search engines who I am and what I wrote |
+| `src/components/` | One file per page, plus the figures and demos |
+| `src/scripts/checks.ts` | The invoice rules, copied in behavior from the Python project |
+| `src/data/` | Benchmark results and World Bank population records |
+| `src/styles/tokens.css` | Colors, type sizes and spacing for both themes |
+| `tests/` | Browser, accessibility and rule tests |
 
-The locally hosted [Manrope](assets/fonts/manrope-license.txt) and [IBM Plex Mono](assets/fonts/plex-mono-license.txt) typefaces are distributed under the SIL Open Font License.
+More detail: [design system](docs/design-system.md), [design research](docs/design-research.md), [test results and known gaps](docs/quality.md).
+
+## Run it
+
+You need [Node.js](https://nodejs.org/) 22.23.4 or newer. These commands are the same in macOS, Linux and Windows PowerShell:
+
+```sh
+git clone https://github.com/Edyzero/edyzero.github.io.git
+cd edyzero.github.io
+npm ci
+npm run dev
+```
+
+Open <http://localhost:4321>.
+
+If PowerShell says that running scripts is disabled, use `npm.cmd` in place of `npm`.
+
+## Test it
+
+```sh
+npx playwright install
+npm run check
+npm test
+```
+
+`npm test` builds the site and runs every test in Chromium, Firefox and WebKit. `npm run test:chromium` is faster.
+
+To use a Chromium you already have, set `PW_EXE` to its path:
+
+```powershell
+$env:PW_EXE = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+npm run test:chromium
+```
+
+After changing the home page, run `npm run build` and then `npm run images` to redraw the preview images that appear when the site is shared.
+
+## Add a guide
+
+1. Write `src/guides/en/<name>.md` and `src/guides/es/<name>.md`. Copy the fields at the top of an existing guide. The build fails if one is missing or too long.
+2. Put the whole answer in `answer`. It appears first.
+3. Add the name to `tests/pages.ts`.
+
+Set `published` to the day it goes live, and add `updated` when the facts change.
+
+## Publish it
+
+A push to `main` runs [the workflow](.github/workflows/site.yml), which tests the site and publishes it only if everything passes. The repository must have **Settings, Pages, Source** set to **GitHub Actions**.
+
+After publishing, the workflow sends the addresses of changed pages to [IndexNow](https://www.indexnow.org/documentation), which Bing and other search engines read. The key in `public/` is public by design.
+
+## Credits
+
+- Typeface: [Public Sans](https://public-sans.digital.gov/), SIL Open Font License.
+- Population data: World Bank, World Development Indicators, SP.POP.TOTL, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- The invoice and its vendor are synthetic, from [invoice-intelligence-ai](https://github.com/Edyzero/invoice-intelligence-ai).
+
+I built this with AI coding assistance. The project claims come from results saved in each project's repository.

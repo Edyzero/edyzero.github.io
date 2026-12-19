@@ -1,0 +1,96 @@
+---
+/** The sample invoice, with the boxes the project itself recorded for each value. */
+import type { Lang } from "../site";
+import { t } from "../i18n";
+const { lang } = Astro.props as { lang: Lang };
+const { home } = t(lang);
+
+// Normalized x0, y0, x1, y1 from the project's output for sample_02, on a 612 by 792 page.
+const evidence: [string, number, number, number, number][] = [
+  ["vendor", 0.2176, 0.0438, 0.6375, 0.0717],
+  ["number", 0.0259, 0.1445, 0.1193, 0.1593],
+  ["po", 0.0259, 0.1875, 0.117, 0.2022],
+  ["issued", 0.0259, 0.2304, 0.0969, 0.2451],
+  ["due", 0.0259, 0.2733, 0.0969, 0.2881],
+  ["subtotal", 0.8722, 0.2749, 0.9294, 0.2905],
+  ["tax", 0.8722, 0.2988, 0.9294, 0.3145],
+  ["total", 0.8626, 0.3209, 0.9294, 0.3391],
+];
+const boxes = evidence.map(([name, x0, y0, x1, y1]) => ({
+  name,
+  x: +(x0 * 612 - 2.5).toFixed(1),
+  y: +(y0 * 792 - 1.5).toFixed(1),
+  width: +((x1 - x0) * 612 + 5).toFixed(1),
+  height: +((y1 - y0) * 792 + 3).toFixed(1),
+}));
+const rows = [
+  ["subtotal", home.tally.subtotal, "7,862.08"],
+  ["tax", home.tally.tax, "1,572.42"],
+  ["sum", home.tally.sum, "9,434.50"],
+  ["total", home.tally.asked, "9,720.25"],
+];
+---
+
+<figure>
+  <div class="window">
+    <div class="page">
+      <img src="/invoice-sample.svg" alt={home.invoiceAlt} width="612" height="330" fetchpriority="high" />
+      <svg viewBox="0 0 612 330" aria-hidden="true">
+        {boxes.map(({ name, ...box }) => <rect class={name} {...box} />)}
+      </svg>
+    </div>
+  </div>
+  <div class="below">
+    <dl aria-label={home.tallyLabel}>
+      {rows.map(([key, label, value]) => (
+        <div class={key} data-row={key}><dt>{label}</dt><dd>{value}</dd></div>
+      ))}
+    </dl>
+    <figcaption class="small soft">{home.heroCaption}</figcaption>
+  </div>
+</figure>
+
+<style>
+  figure { container-type: inline-size; min-width: 0; }
+  .window { position: relative; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  .page { position: relative; }
+  img { width: 100%; height: auto; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* The paper stays white in both themes, so these colors do not change either. */
+  rect { fill: #17693f; fill-opacity: 0.12; stroke: #17693f; stroke-width: 1; transition: fill-opacity var(--quick); }
+  rect.total { fill: #b3261e; stroke: #b3261e; stroke-width: 1.8; }
+
+  dl { font-size: 1.1875rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-4); padding: 0.625rem var(--edge); }
+  dl > div:nth-child(odd) { background: var(--band); }
+  .sum { font-weight: 680; }
+  dl .total { color: var(--flag); font-weight: 680; }
+  figcaption { padding: var(--space-3) var(--edge) var(--space-7); }
+
+  /* Point at a line of the sum and its source on the page fills in. */
+  @media (hover: hover) {
+    figure:has([data-row="subtotal"]:hover) rect.subtotal,
+    figure:has([data-row="tax"]:hover) rect.tax,
+    figure:has([data-row="total"]:hover) rect.total { fill-opacity: 0.38; }
+  }
+
+  @media (min-width: 62rem) {
+    .below { display: grid; grid-template-columns: 1fr 46.5cqw; }
+    dl { order: 2; }
+    dl > div { padding: 0.625rem 6.6cqw 0.625rem 1.1cqw; }
+    figcaption { padding: var(--space-4) var(--space-6) 0 0; max-width: 25rem; }
+  }
+  /* On a phone the whole page would be unreadable, so show the table and totals. */
+  @media (max-width: 44rem) {
+    .window { aspect-ratio: 286 / 194; }
+    .page { position: absolute; width: 214%; right: 0; top: -40.2%; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    rect { animation: mark 420ms ease-out both; transform-box: fill-box; transform-origin: left; }
+    rect.subtotal { animation-delay: 160ms; }
+    rect.tax { animation-delay: 240ms; }
+    rect.total { animation-delay: 420ms; }
+    @keyframes mark { from { transform: scaleX(0); } }
+  }
+</style>

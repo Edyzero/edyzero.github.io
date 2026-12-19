@@ -1,0 +1,25 @@
+---
+/** One section of a case study: heading on the left, content on the right. */
+interface Props { title: string; band?: boolean; wide?: boolean; intro?: string }
+const { title, band = false, wide = false, intro } = Astro.props;
+---
+
+<section class:list={["wrap", "section", { band, wide }]}>
+  <div class="head">
+    <h2>{title}</h2>
+    {intro && <p>{intro}</p>}
+  </div>
+  <div class="body"><slot /></div>
+</section>
+
+<style>
+  .head p { margin-top: var(--space-4); max-width: var(--measure); }
+  .body { margin-top: var(--space-5); }
+  .wide .body { margin-top: 0; }
+  @media (min-width: 62rem) {
+    section:not(.wide) { display: grid; grid-template-columns: 5fr 8fr; column-gap: var(--space-8); }
+    section:not(.wide) .body { margin-top: 0.35rem; }
+    .wide .head { display: grid; grid-template-columns: 5fr 8fr; column-gap: var(--space-8); }
+    .wide .head p { margin-top: 0.35rem; }
+  }
+</style>

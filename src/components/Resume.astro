@@ -1,0 +1,75 @@
+---
+import Base from "../layouts/Base.astro";
+import { site, type Lang } from "../site";
+import { t } from "../i18n";
+const { lang } = Astro.props as { lang: Lang };
+const { resume: r, meta } = t(lang);
+---
+
+<Base lang={lang} page="resume" title={meta.resumeTitle} description={meta.resumeDescription}>
+  <article class="wrap">
+    <header>
+      <h1>{r.title}</h1>
+      <div>
+        <p class="who">{site.name}, {r.role}</p>
+        <p class="soft">{r.place}</p>
+        <p class="links"><a class="button no-print" href={site.resumePdf} download hreflang="en">{r.download}</a><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.linkedin}>linkedin.com/in/edyderosas</a><a href={site.github}>github.com/Edyzero</a></p>
+        <p class="lede">{r.summary}</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>{r.experienceTitle}</h2>
+      <div>{r.jobs.map((j) => (
+        <div class="entry"><h3>{j.role}</h3><p class="soft">{j.org}, {j.when}</p><ul>{j.points.map((p) => <li>{p}</li>)}</ul></div>
+      ))}</div>
+    </section>
+    <section>
+      <h2>{r.projectsTitle}</h2>
+      <div>{r.projects.map((p) => <div class="entry"><h3>{p.name}</h3><ul>{p.points.map((x) => <li>{x}</li>)}</ul></div>)}</div>
+    </section>
+    <section>
+      <h2>{r.skillsTitle}</h2>
+      <dl>{r.skills.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </section>
+    <section>
+      <h2>{r.educationTitle}</h2>
+      <dl>{r.education.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </section>
+  </article>
+</Base>
+
+<style>
+  article { padding-block: clamp(2rem, 5vw, 5rem) var(--space-9); }
+  header, section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4) var(--space-8); }
+  section { margin-top: var(--space-8); }
+  h2 { font-size: var(--size-3); }
+  h3 { font-size: 1.1875rem; }
+  .who { font-size: var(--size-3); font-weight: 640; letter-spacing: -0.012em; }
+  .links { margin-block: var(--space-5); }
+  .lede, li, dd { max-width: 42rem; }
+  .entry + .entry { margin-top: var(--space-6); }
+  ul { margin-top: var(--space-2); padding-left: 1.2rem; }
+  li + li { margin-top: var(--space-2); }
+  li::marker { color: var(--ink-soft); }
+  dl > div + div { margin-top: var(--space-3); }
+  dt { font-weight: 640; }
+  @media (min-width: 62rem) { header, section { grid-template-columns: 5fr 8fr; } }
+  @media print {
+    article { padding: 0; font-size: 9.5pt; line-height: 1.4; }
+    h1 { display: none; }
+    header, section { grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.5rem 1rem; }
+    header > div { grid-column: 1 / -1; }
+    section { margin-top: 0.9rem; }
+    h2, h3 { font-size: 10.5pt; }
+    .who { font-size: 18pt; }
+    .lede { font-size: 10.5pt; max-width: none; }
+    .links { margin-block: 0.4rem; } .links a:not(.button) { min-height: 0; }
+    li, dd { max-width: none; }
+    ul { margin-top: 0.15rem; } li + li { margin-top: 0.1rem; }
+    .entry + .entry { margin-top: 0.6rem; }
+    .entry { break-inside: avoid; }
+    dl > div { display: flex; gap: 0.6rem; } dl > div + div { margin-top: 0.2rem; }
+    dt { min-width: 9rem; }
+  }
+</style>

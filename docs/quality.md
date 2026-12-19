@@ -1,0 +1,59 @@
+# Test results and known gaps
+
+Measured on December 19, 2026, on a Mac, from the built site.
+
+## Automated tests
+
+All 79 pass in Chromium. Firefox and WebKit are set up in the workflow and have not run yet.
+
+They cover page metadata, the author record on every project and guide, the figures in the guides, navigation, both languages, the theme, contact links, the résumé download, both demos, keyboard use, pages without JavaScript, internal links, the 404 page, and layout at eight widths from 320 to 1920 pixels plus a phone on its side.
+
+## Speed
+
+Lighthouse 13.9.1, with its standard simulated phone and desktop. A local server compressed files the way GitHub Pages does.
+
+| Page | Scores, phone and desktop | Largest paint, phone | Largest paint, desktop | Size, phone | Size, desktop |
+|---|---|---|---|---|---|
+| Home | 100 in all four categories | 1.1 s | 0.2 s | 49 KB | 49 KB |
+| Invoice case study | 100 in all four categories | 0.9 s | 0.2 s | 40 KB | 82 KB |
+| Evidence case study | 100 in all four categories | 0.8 s | 0.2 s | 39 KB | 99 KB |
+| Guide to rules and models | 100 in all four categories | 0.8 s | 0.2 s | 35 KB | 35 KB |
+| Guide to citations, Spanish | 100 in all four categories | 0.8 s | 0.2 s | 35 KB | 35 KB |
+| Résumé | 100 in all four categories | 0.8 s | 0.2 s | 34 KB | 34 KB |
+| Home, Spanish | 100 in all four categories | 1.1 s | 0.2 s | 48 KB | 48 KB |
+
+The résumé and the Spanish home page were measured just before the guides were added.
+
+Layout shift and blocking time were 0 everywhere. With the processor slowed four times, the slowest click or key press in the demos took 40 ms.
+
+These are lab numbers. Real visits will vary.
+
+## Accessibility
+
+Checked against WCAG 2.2 AA where a tool or a person could check it here:
+
+- axe finds nothing on any page in either theme.
+- Every control can be reached and used from the keyboard, with a visible outline.
+- Text at 200% and browser zoom at 200% do not cut anything off.
+- In high-contrast mode the demo keeps its meaning without color.
+- Failed and passed checks say so in words. The population chart has a full table.
+
+Nobody has tested it with a screen reader yet, so I am not claiming compliance.
+
+## Design reviews
+
+The guides were added and reviewed after these three passes. That review fixed words that broke without a hyphen in narrow tables.
+
+1. The first pass fixed how my name broke across lines, chart labels that collided on phones, and an invoice crop that cut through a row.
+2. The second fixed tables that lost their last column on phones, a clipped chart label and demo labels that broke mid-word at 320 pixels. It also put the problem before the demo in each case study.
+3. The third fixed large-text overflow, a missing focus outline on the date fields, and the typeface. The first one could not line up columns of numbers.
+
+## Known gaps
+
+- The step that tells search engines about changed pages has only run against a local stand-in.
+- No screen reader test, and no test on a physical phone.
+- Firefox and Safari have not been checked by eye.
+- On a 320 pixel screen, the Spanish results table in the evidence case study scrolls sideways inside its own box.
+- The invoice demo is a small copy of the Python rules. If those change, `src/scripts/checks.ts` has to change too.
+- The invoice results come from version 1 of the rules. The newer version has only been measured on the 75 digital PDFs.
+- The résumé PDF predates the invoice project. The résumé page is current.

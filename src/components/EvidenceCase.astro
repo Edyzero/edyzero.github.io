@@ -1,0 +1,75 @@
+---
+import Base from "../layouts/Base.astro";
+import CaseHead from "./CaseHead.astro";
+import Part from "./Part.astro";
+import Shot from "./Shot.astro";
+import PopulationDemo from "./PopulationDemo.astro";
+import records from "../assets/evidence-records.png";
+import { guides } from "../guides";
+import { projectSchema } from "../schema";
+import { site, type Lang } from "../site";
+import { t } from "../i18n";
+const { lang } = Astro.props as { lang: Lang };
+const { evidence: c, ui, meta } = t(lang);
+const jsonLd = projectSchema(lang, "evidence", { name: c.title, description: meta.evidenceDescription, repository: site.evidenceRepo, languages: ["Python"] });
+const related = (await guides(lang)).find((g) => g.project === "evidence")!;
+---
+
+<Base lang={lang} page="evidence" title={meta.evidenceTitle} description={meta.evidenceDescription} jsonLd={jsonLd}>
+  <CaseHead title={c.title} lede={c.lede} facts={c.facts}><a href={site.evidenceRepo}>{ui.code}</a></CaseHead>
+
+  <Part title={c.problemTitle}><div class="prose">{c.problem.map((p) => <p>{p}</p>)}</div></Part>
+
+  <Part title={c.recordedTitle} intro={c.recordedIntro} band wide>
+    <ol class="recorded">
+      {c.recorded.map((r) => (
+        <li>
+          <p class:list={["mark", r.good ? "ok" : "flag"]}>{r.verdict}</p>
+          <div>
+            <h3 lang="en">{r.question}</h3>
+            {r.quote && <blockquote lang="en">“{r.quote}”</blockquote>}
+          </div>
+          <p>{r.note}</p>
+        </li>
+      ))}
+    </ol>
+  </Part>
+
+  <Part title={c.demoTitle} intro={c.demoIntro} wide><PopulationDemo lang={lang} /></Part>
+
+  <Part title={c.howTitle} band>
+    <div class="prose stories">{c.how.map((h) => <div><h3>{h.name}</h3><p>{h.text}</p></div>)}</div>
+  </Part>
+  <Shot src={records} alt={c.shot.alt} caption={c.shot.caption} apart />
+
+  <Part title={c.resultsTitle} band>
+    <div class="prose"><p>{c.results}</p></div>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="routes">
+      <table class="ledger">
+        <caption id="routes" class="small soft">{c.table.caption}</caption>
+        <thead><tr><th scope="col">{c.table.route}</th><th scope="col" class="num">{c.table.matched}</th><th scope="col">{c.table.detail}</th></tr></thead>
+        <tbody>
+          {c.table.rows.map(([route, matched, detail], i) => (
+            <tr class:list={[{ best: i === c.table.rows.length - 1 }]}><th scope="row">{route}</th><td class="num">{matched}</td><td>{detail}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="prose after">{c.resultsAfter.map((p) => <p>{p}</p>)}<p class="links"><a href={`${site.evidenceRepo}/blob/main/docs/evaluation.md`}>{c.reports}</a><a href={related.href}>{related.title}</a></p></div>
+  </Part>
+
+  <Part title={c.nextTitle}><ul class="prose next">{c.next.map((n) => <li>{n}</li>)}</ul></Part>
+</Base>
+
+<style>
+  @import "../styles/case.css";
+  .recorded { list-style: none; margin-top: var(--space-6); }
+  .recorded li { display: grid; gap: var(--space-3) var(--space-6); padding: var(--space-5) var(--space-4); }
+  .recorded li:nth-child(odd) { background: var(--band-strong); }
+  .mark { font-size: var(--size-3); font-weight: 720; letter-spacing: -0.012em; line-height: 1.2; }
+  .recorded h3 { font-size: var(--size-body); letter-spacing: 0; line-height: 1.4; font-weight: 640; }
+  blockquote { margin-top: var(--space-2); }
+  .scroll { margin-top: var(--space-5); }
+  .best :is(th, td) { font-weight: 720; }
+  @media (min-width: 62rem) { .recorded li { grid-template-columns: 9rem minmax(0, 7fr) minmax(0, 5fr); } }
+</style>

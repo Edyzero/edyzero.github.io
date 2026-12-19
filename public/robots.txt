@@ -1,0 +1,10 @@
+# Everyone may read this site. Search and assistant crawlers are named so that it is explicit.
+User-agent: *
+User-agent: Bingbot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: OAI-SearchBot
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://edyzero.github.io/sitemap-index.xml

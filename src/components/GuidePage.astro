@@ -1,0 +1,76 @@
+---
+import { render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Part from "./Part.astro";
+import GuideList from "./GuideList.astro";
+import { guides, type Guide } from "../guides";
+import { guideSchema } from "../schema";
+import { href, site, type Lang } from "../site";
+import { t } from "../i18n";
+import "../styles/guide.css";
+
+interface Props { lang: Lang; guide: Guide }
+const { lang, guide } = Astro.props;
+const { guides: g, bio, invoice, evidence } = t(lang);
+const { Content } = await render(guide.entry);
+const others = (await guides(lang)).filter((o) => o.slug !== guide.slug);
+const date = new Intl.DateTimeFormat(lang === "es" ? "es-US" : "en-US", { dateStyle: "long", timeZone: "UTC" });
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const sources = {
+  invoice: { name: invoice.title, page: href(lang, "invoice"), results: `${site.invoiceRepo}/blob/main/docs/model-evaluation.md` },
+  evidence: { name: evidence.title, page: href(lang, "evidence"), results: `${site.evidenceRepo}/blob/main/reports/release-evaluation.md` },
+};
+const source = sources[guide.project];
+---
+
+<Base
+  lang={lang}
+  page="guides"
+  path={guide.path}
+  title={`${guide.title} | ${site.name}`}
+  description={guide.description}
+  published={guide.published}
+  jsonLd={guideSchema(lang, guide.href, guide)}
+>
+  <article>
+    <header class="wrap">
+      <h1>{guide.title}</h1>
+      <div class="by soft">
+        <p>{g.by} <a href={href(lang, "home")} rel="author">{site.name}</a>. {bio} {g.years}</p>
+        <p>
+          {g.published} <time datetime={iso(guide.published)}>{date.format(guide.published)}</time>{guide.updated && <Fragment>. {g.updated} <time datetime={iso(guide.updated)}>{date.format(guide.updated)}</time></Fragment>}
+        </p>
+      </div>
+    </header>
+
+    <section class="wrap band answer" aria-labelledby="answer">
+      <h2 id="answer">{g.answer}</h2>
+      <p class="lede">{guide.answer}</p>
+    </section>
+
+    <div class="wrap guide"><Content /></div>
+
+    <Part title={g.source} band>
+      <div class="prose">
+        <p>{g.sourceText}</p>
+        <p class="links"><a href={source.page}>{g.caseStudy}: {source.name}</a><a href={source.results}>{g.results}</a></p>
+      </div>
+    </Part>
+  </article>
+  <Part title={g.more}><GuideList items={others} /></Part>
+</Base>
+
+<style>
+  header { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5) var(--space-8); padding-block: clamp(2rem, 5vw, 5rem) var(--space-7); }
+  h1 { font-size: var(--size-2); max-width: 20ch; }
+  .by { max-width: var(--measure); }
+  .by p + p { margin-top: var(--space-2); }
+  .answer { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4) var(--space-8); padding-block: var(--space-7); }
+  .answer h2 { font-size: var(--size-3); letter-spacing: -0.012em; line-height: 1.3; }
+  .answer p { max-width: 42rem; }
+  @media (min-width: 62rem) {
+    header, .answer { grid-template-columns: 5fr 8fr; }
+    h1 { font-size: var(--size-1); grid-column: 1 / -1; max-width: 22ch; }
+    .by { grid-column: 2; }
+  }
+</style>

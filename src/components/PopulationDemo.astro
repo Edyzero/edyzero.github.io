@@ -1,0 +1,132 @@
+---
+import type { Lang } from "../site";
+import { t } from "../i18n";
+import { china, firstYear, india } from "../data/population";
+const { lang } = Astro.props as { lang: Lang };
+const d = t(lang).evidence.demo;
+
+const size = { w: 640, h: 380, left: 46, right: 86, top: 18, bottom: 40 };
+const [lo, hi] = [1.0e9, 1.5e9];
+const last = india.length - 1;
+const x = (i: number) => +(size.left + (i / last) * (size.w - size.left - size.right)).toFixed(1);
+const y = (v: number) => +(size.top + ((hi - v) / (hi - lo)) * (size.h - size.top - size.bottom)).toFixed(1);
+const line = (values: number[]) => "M" + values.map((v, i) => `${x(i)} ${y(v)}`).join("L");
+const fmt = (n: number) => n.toLocaleString("en-US");
+const points = JSON.stringify(india.map((v, i) => [firstYear + i, v, china[i]!, x(i), y(v), y(china[i]!)]));
+const sentence = d.more.replace("{a}", d.india).replace("{b}", d.china).replace("{n}", fmt(india[last]! - china[last]!));
+---
+
+<div class="population" data-points={points} data-more={d.more} data-india={d.india} data-china={d.china}>
+  <figure>
+    <p class="unit small soft">{d.unit}</p>
+    <svg viewBox={`0 0 ${size.w} ${size.h}`} role="img" aria-label={d.chartAlt}>
+      {[1.0, 1.1, 1.2, 1.3, 1.4, 1.5].map((v) => (
+        <><path class="grid" d={`M${size.left} ${y(v * 1e9)}H${size.w - size.right}`} /><text x={size.left - 10} y={y(v * 1e9) + 5} text-anchor="end">{v.toFixed(1)}</text></>
+      ))}
+      {[2000, 2006, 2012, 2018, 2024].map((v) => <text x={x(v - firstYear)} y={size.h - 10} text-anchor="middle">{v}</text>)}
+      <path class="cursor" d={`M0 ${size.top}V${size.h - size.bottom}`} transform={`translate(${x(last)} 0)`} />
+      <path class="line india" d={line(india)} />
+      <path class="line china" d={line(china)} />
+      <circle class="india" r="6" cx={x(last)} cy={y(india[last]!)} />
+      <circle class="china" r="6" cx={x(last)} cy={y(china[last]!)} />
+      <text class="name" x={x(last) + 14} y={y(india[last]!) - 2}>{d.india}</text>
+      <text class="name" x={x(last) + 14} y={y(china[last]!) + 14}>{d.china}</text>
+    </svg>
+  </figure>
+
+  <div class="sum">
+    <label class="pick" hidden>
+      <span>{d.year}</span>
+      <input type="range" min={firstYear} max={firstYear + last} value={firstYear + last} />
+    </label>
+    <p class="big" data-out="year">{firstYear + last}</p>
+    <dl>
+      <div><dt><span class="key india"></span>{d.india}</dt><dd data-out="india">{fmt(india[last]!)}</dd></div>
+      <div><dt><span class="key china"></span>{d.china}</dt><dd data-out="china">{fmt(china[last]!)}</dd></div>
+      <div class="best"><dt>{d.difference}</dt><dd data-out="difference">{fmt(Math.abs(india[last]! - china[last]!))}</dd></div>
+    </dl>
+    <output class="sentence">{sentence}</output>
+    <p class="small soft">{d.source}</p>
+  </div>
+
+  <details>
+    <summary>{d.table}</summary>
+    <table class="ledger">
+      <thead><tr><th scope="col">{d.year}</th><th scope="col" class="num">{d.india}</th><th scope="col" class="num">{d.china}</th></tr></thead>
+      <tbody>
+        {india.map((v, i) => <tr><th scope="row">{firstYear + i}</th><td class="num">{fmt(v)}</td><td class="num">{fmt(china[i]!)}</td></tr>)}
+      </tbody>
+    </table>
+  </details>
+</div>
+
+<script>
+  const box = document.querySelector<HTMLElement>(".population");
+  if (box) {
+    type Point = [year: number, india: number, china: number, x: number, yIndia: number, yChina: number];
+    const points: Point[] = JSON.parse(box.dataset.points!);
+    const range = box.querySelector<HTMLInputElement>("input")!;
+    const svg = box.querySelector("svg")!;
+    const out = (name: string) => box.querySelector(`[data-out="${name}"]`)!;
+    const fmt = (n: number) => n.toLocaleString("en-US");
+
+    const update = () => {
+      const [year, india, china, x, yIndia, yChina] = points[Number(range.value) - points[0]![0]]!;
+      svg.querySelector(".cursor")!.setAttribute("transform", `translate(${x} 0)`);
+      for (const [name, y] of [["india", yIndia], ["china", yChina]] as const) {
+        const dot = svg.querySelector(`circle.${name}`)!;
+        dot.setAttribute("cx", String(x));
+        dot.setAttribute("cy", String(y));
+      }
+      out("year").textContent = String(year);
+      out("india").textContent = fmt(india);
+      out("china").textContent = fmt(china);
+      out("difference").textContent = fmt(Math.abs(india - china));
+      const [more, fewer] = india > china ? [box.dataset.india!, box.dataset.china!] : [box.dataset.china!, box.dataset.india!];
+      box.querySelector("output")!.textContent = box.dataset.more!.replace("{a}", more).replace("{b}", fewer).replace("{n}", fmt(Math.abs(india - china)));
+    };
+
+    const follow = (e: PointerEvent) => {
+      const r = svg.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * svg.viewBox.baseVal.width;
+      const nearest = points.reduce((a, b) => (Math.abs(b[3] - x) < Math.abs(a[3] - x) ? b : a));
+      if (range.value !== String(nearest[0])) { range.value = String(nearest[0]); update(); }
+    };
+
+    box.querySelector<HTMLElement>(".pick")!.hidden = false;
+    range.addEventListener("input", update);
+    svg.addEventListener("pointermove", follow);
+    svg.addEventListener("pointerdown", follow);
+    update();
+  }
+</script>
+
+<style>
+  .population { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6) var(--space-8); margin-top: var(--space-6); }
+  .unit { margin-bottom: var(--space-3); }
+  svg { width: 100%; height: auto; touch-action: pan-y; }
+  .grid { stroke: var(--line); stroke-width: 1; opacity: 0.6; }
+  .cursor { stroke: var(--ink-soft); stroke-width: 1.5; }
+  .india { --c: var(--series-a); }
+  .china { --c: var(--series-b); }
+  .line { fill: none; stroke: var(--c); stroke-width: 2.5; stroke-linejoin: round; }
+  circle { fill: var(--c); stroke: var(--surface); stroke-width: 2; }
+  text { fill: var(--ink-soft); font-size: 15px; font-variant-numeric: tabular-nums; }
+  .name { fill: var(--ink); font-weight: 680; font-size: 17px; }
+  .key { display: inline-block; width: 1rem; height: 0.25rem; margin-right: var(--space-2); background: var(--c); vertical-align: middle; }
+  .pick { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); font-weight: 640; }
+  input { width: 100%; height: 2.75rem; margin: 0; accent-color: var(--ink); cursor: pointer; }
+  .big { font-size: var(--size-1); font-weight: 720; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+  dl { margin-top: var(--space-4); font-variant-numeric: tabular-nums; }
+  dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-4); padding: 0.625rem var(--space-4); }
+  dl > div:nth-child(odd) { background: var(--band); }
+  .best { font-weight: 680; }
+  .sentence { display: block; margin-block: var(--space-4) var(--space-2); min-height: 3.2em; }
+  summary { cursor: pointer; font-weight: 620; min-height: 2.75rem; padding-block: 0.6rem; }
+  details .ledger { max-width: 34rem; margin-top: var(--space-3); }
+  @media (max-width: 44rem) { text { font-size: 23px; } .name { font-size: 25px; } }
+  @media (min-width: 62rem) {
+    .population { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); align-items: start; }
+    details { grid-column: 1 / -1; }
+  }
+</style>

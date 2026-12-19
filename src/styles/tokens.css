@@ -1,0 +1,66 @@
+/*
+ * Design tokens. The palette comes from greenbar paper, the banded green and
+ * white stock used for ledgers and accounting printouts.
+ *
+ * Two colors carry meaning and are never decoration:
+ *   --ok    a value that checks out
+ *   --flag  a value that does not
+ * Charts use --series-a and --series-b, so data never looks like a verdict.
+ */
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --band: #e9f3ec;
+  --band-strong: #d8e9dd;
+  --ink: #10241b;
+  --ink-soft: #44584d;
+  --line: #b9ccc0;
+  --ok: #17693f;
+  --flag: #b3261e;
+  --flag-wash: #fbe9e7;
+  --series-a: #2456b8;
+  --series-b: #b3590a;
+
+  --surface: var(--paper);
+
+  --font: "Public Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  --size-name: clamp(3.125rem, 1.7rem + 5.4vw, 6.25rem);
+  --size-1: clamp(2.375rem, 1.7rem + 2.7vw, 4rem);
+  --size-2: clamp(1.75rem, 1.4rem + 1.5vw, 2.625rem);
+  --size-3: clamp(1.3125rem, 1.22rem + 0.4vw, 1.5rem);
+  --size-lede: clamp(1.1875rem, 1.1rem + 0.45vw, 1.4375rem);
+  --size-body: 1.0625rem;
+  --size-small: 0.9375rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: clamp(4rem, 2.6rem + 5vw, 7rem);
+
+  --radius: 3px; /* controls only; surfaces are square */
+  --measure: 38rem;
+  --page: 82rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --edge: max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter)));
+  --quick: 140ms ease-out;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f1915;
+  --band: #17251e;
+  --band-strong: #203329;
+  --ink: #e8f1eb;
+  --ink-soft: #a9bcb1;
+  --line: #3a5145;
+  --ok: #7ccf9f;
+  --flag: #ff9c8f;
+  --flag-wash: #3a1d1a;
+  --series-a: #6f9bf0;
+  --series-b: #c9822f;
+}

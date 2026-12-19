@@ -1,0 +1,9 @@
+.pairs { display: grid; gap: var(--space-6) var(--space-7); }
+.pairs h3, .stories h3 { margin-bottom: var(--space-2); }
+.pairs p { max-width: var(--measure); }
+.stories > div + div { margin-top: var(--space-6); }
+.next { padding-left: 1.2rem; }
+.next li::marker { color: var(--ink-soft); }
+.scroll { overflow-x: auto; }
+.after { margin-top: var(--space-6); }
+@media (min-width: 48rem) { .pairs { grid-template-columns: 1fr 1fr; } }

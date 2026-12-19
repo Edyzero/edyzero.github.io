@@ -1,0 +1,30 @@
+---
+/** One recorded answer beside the passage it cites. */
+import type { Lang } from "../site";
+import { t } from "../i18n";
+const { lang } = Astro.props as { lang: Lang };
+const e = t(lang).home.evidence;
+const claim = "A population total is calculated as the end period population minus the start period population, divided by the start period population, multiplied by 100.";
+const source = "Total period percentage change is (end population minus start population) divided by start population, multiplied by 100.";
+---
+
+<figure>
+  <p class="question"><span class="small soft">{e.questionLabel}</span><q lang="en">{e.question}</q></p>
+  <div class="pair">
+    <div><h4>{e.claimLabel}</h4><blockquote lang="en"><mark>A population total</mark>{claim.slice("A population total".length)}</blockquote></div>
+    <div><h4>{e.sourceLabel}</h4><blockquote lang="en"><mark>Total period percentage change</mark>{source.slice("Total period percentage change".length)}</blockquote></div>
+  </div>
+  <figcaption class="flag">{e.verdict}</figcaption>
+</figure>
+
+<style>
+  .question { display: grid; gap: var(--space-1); padding: var(--space-4) var(--space-5); background: var(--band-strong); font-weight: 640; }
+  .question span { font-weight: 400; }
+  .pair { display: grid; gap: 1px; background: var(--line); }
+  .pair > div { background: var(--paper); padding: var(--space-5); }
+  h4 { font-size: var(--size-small); font-weight: 400; color: var(--ink-soft); letter-spacing: 0; line-height: 1.5; margin-bottom: var(--space-2); }
+  blockquote { font-size: 1.1875rem; line-height: 1.5; }
+  mark { color: inherit; background: none; font-weight: 680; text-decoration: underline; text-decoration-color: var(--flag); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+  figcaption { padding: var(--space-4) var(--space-5); background: var(--flag-wash); }
+  @media (min-width: 48rem) { .pair { grid-template-columns: 1fr 1fr; } }
+</style>

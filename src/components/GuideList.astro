@@ -1,0 +1,22 @@
+---
+import type { Guide } from "../guides";
+interface Props { items: Guide[]; level?: "h2" | "h3" }
+const { items, level: Heading = "h3" } = Astro.props;
+---
+
+<ul>
+  {items.map((g) => (
+    <li>
+      <Heading class="title"><a href={g.href}>{g.title}</a></Heading>
+      <p>{g.short}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul { list-style: none; }
+  li { padding: var(--space-5) var(--space-4); }
+  li:nth-child(odd) { background: var(--row, var(--band)); }
+  .title { font-size: var(--size-3); letter-spacing: -0.012em; line-height: 1.25; max-width: var(--measure); }
+  p { margin-top: var(--space-2); max-width: var(--measure); }
+</style>

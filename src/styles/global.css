@@ -1,0 +1,68 @@
+@import "./tokens.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: var(--space-5); }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 var(--size-body) / 1.6 var(--font);
+  font-synthesis: none; overflow-wrap: break-word;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, table, fieldset { margin: 0; padding: 0; }
+h1, h2, h3, h4 { line-height: 1.1; font-weight: 720; letter-spacing: -0.022em; text-wrap: balance; }
+h1 { font-size: var(--size-1); }
+h2 { font-size: var(--size-2); }
+h3 { font-size: var(--size-3); letter-spacing: -0.012em; line-height: 1.2; }
+p, li { text-wrap: pretty; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+button, input, textarea, select { font: inherit; color: inherit; }
+h1, h2, p { overflow-wrap: anywhere; }
+:focus-visible, input[type="date"]:focus-within { outline: 3px solid var(--series-a); outline-offset: 3px; }
+[hidden] { display: none !important; }
+[id] { scroll-margin-top: var(--space-5); }
+
+.wrap { padding-inline: var(--edge); }
+.section { padding-block: var(--space-9); }
+.band { background: var(--band); --surface: var(--band); --row: var(--band-strong); }
+.soft { color: var(--ink-soft); }
+.small { font-size: var(--size-small); line-height: 1.5; }
+.lede { font-size: var(--size-lede); line-height: 1.45; letter-spacing: -0.006em; }
+.prose { max-width: var(--measure); }
+.prose > * + * { margin-top: var(--space-4); }
+.prose > * + h3 { margin-top: var(--space-6); }
+.ok { color: var(--ok); font-weight: 640; }
+.flag { color: var(--flag); font-weight: 640; }
+
+.skip { position: absolute; left: var(--gutter); top: -5rem; z-index: 10; background: var(--ink); color: var(--paper); padding: var(--space-3) var(--space-4); border-radius: var(--radius); }
+.skip:focus { top: var(--space-3); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.button {
+  display: inline-flex; align-items: center; min-height: 3rem; padding: 0.625rem 1.25rem;
+  background: var(--ink); color: var(--paper); border: 0; border-radius: var(--radius);
+  font-weight: 620; text-decoration: none; cursor: pointer; transition: background-color var(--quick);
+}
+.button:hover { background: var(--ok); text-decoration: none; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); }
+.links a:not(.button) { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 620; }
+
+/* Banded rows are the one recurring device. Tables, totals and timelines share it. */
+.ledger { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; --row: var(--band); }
+.band .ledger { --row: var(--band-strong); }
+.ledger caption { text-align: left; padding-bottom: var(--space-3); }
+.ledger th, .ledger td { padding: 0.7rem var(--space-4); text-align: left; vertical-align: top; font-weight: 400; line-height: 1.4; }
+.ledger thead th { font-weight: 640; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+.ledger tbody tr:nth-child(odd) { background: var(--row); }
+.ledger .num { text-align: right; white-space: nowrap; }
+.ledger .best { font-weight: 720; }
+
+@media (max-width: 44rem) {
+  .ledger { font-size: var(--size-small); }
+  .ledger th, .ledger td { padding: 0.6rem 0.5rem; }
+}
+
+@media print {
+  .skip, .no-print, body > header, body > footer { display: none !important; }
+  @page { margin: 15mm; }
+}

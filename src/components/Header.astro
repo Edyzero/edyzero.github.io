@@ -1,0 +1,71 @@
+---
+import { href, localize, paths, site, type Lang, type PageKey } from "../site";
+import { t } from "../i18n";
+
+interface Props { lang: Lang; other: Lang; page?: PageKey; path?: string }
+const { lang, other, page, path = "/" } = Astro.props;
+const { ui } = t(lang);
+const links = [
+  { label: ui.work, to: href(lang, "home", "#work") },
+  { label: ui.guides, to: href(lang, "guides"), current: page === "guides" },
+  { label: ui.resume, to: href(lang, "resume"), current: page === "resume" },
+  { label: ui.about, to: href(lang, "home", "#about") },
+  { label: ui.contact, to: "#contact" },
+];
+---
+
+<header class="wrap">
+  <a class="name" href={href(lang, "home")} aria-current={page === "home" ? "page" : undefined}>{site.name}</a>
+  <nav aria-label={ui.nav}>
+    <ul>
+      {links.map((l) => (
+        <li><a href={l.to} aria-current={l.current ? (path === paths[page!] ? "page" : "true") : undefined}>{l.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+  <div class="tools no-print">
+    <a href={localize(other, path)} hreflang={other} lang={other} title={ui.otherLanguageLabel}>{ui.otherLanguage}</a>
+    <button type="button" id="theme" aria-pressed="false" aria-label={ui.theme} title={ui.theme} hidden>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.75" />
+        <path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor" />
+      </svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>("#theme");
+  if (button) {
+    const show = () => button.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+    button.hidden = false;
+    show();
+    button.addEventListener("click", () => {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+      show();
+    });
+  }
+</script>
+
+<style>
+  header { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-6); padding-block: var(--space-4); }
+  .name { font-weight: 720; letter-spacing: -0.012em; text-decoration: none; margin-right: auto; }
+  .name, nav a, .tools a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); list-style: none; }
+  nav a, .tools a { text-decoration: none; }
+  a:hover, a[aria-current]:not(.name) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+  .tools { display: flex; align-items: center; gap: var(--space-2); }
+  button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -0.6875rem; background: none; border: 0; border-radius: var(--radius); cursor: pointer; }
+  button:hover { background: var(--band); }
+  button svg { transition: transform var(--quick); }
+  :root[data-theme="dark"] button svg { transform: rotate(180deg); }
+  @media (max-width: 44rem) {
+    header { padding-block: var(--space-2); }
+    nav { order: 3; width: 100%; }
+    ul { justify-content: space-between; gap: 0 var(--space-2); }
+    nav a { font-size: var(--size-small); white-space: nowrap; }
+  }
+  @media (max-width: 22rem) { ul { gap: 0 0.25rem; } nav a { font-size: 0.875rem; } }
+</style>

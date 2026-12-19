@@ -1,0 +1,25 @@
+---
+import Base from "../layouts/Base.astro";
+import GuideList from "./GuideList.astro";
+import { guides } from "../guides";
+import type { Lang } from "../site";
+import { t } from "../i18n";
+const { lang } = Astro.props as { lang: Lang };
+const { guides: g, meta } = t(lang);
+---
+
+<Base lang={lang} page="guides" title={meta.guidesTitle} description={meta.guidesDescription}>
+  <div class="wrap">
+    <div>
+      <h1>{g.title}</h1>
+      <p class="lede">{g.lede}</p>
+    </div>
+    <GuideList items={await guides(lang)} level="h2" />
+  </div>
+</Base>
+
+<style>
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7) var(--space-8); padding-block: clamp(2rem, 5vw, 5rem) var(--space-9); }
+  .lede { max-width: 32rem; margin-top: var(--space-4); }
+  @media (min-width: 62rem) { .wrap { grid-template-columns: 5fr 8fr; } }
+</style>

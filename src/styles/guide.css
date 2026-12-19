@@ -1,0 +1,28 @@
+/* Text of a guide, rendered from Markdown. Questions sit on the left, answers on the right. */
+.guide { padding-block: var(--space-5) var(--space-9); }
+.guide > * { max-width: var(--measure); }
+.guide > * + * { margin-top: var(--space-4); }
+.guide h2 { font-size: var(--size-3); letter-spacing: -0.012em; line-height: 1.25; margin-top: var(--space-8); }
+.guide ol { padding-left: 1.4rem; }
+.guide li + li { margin-top: var(--space-2); }
+.guide li::marker { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+.guide table { width: 100%; max-width: 46rem; table-layout: fixed; border-collapse: collapse; font-size: var(--size-small); font-variant-numeric: tabular-nums; }
+.guide :is(th, td) { padding: 0.7rem var(--space-4); text-align: left; vertical-align: top; line-height: 1.45; overflow-wrap: break-word; }
+.guide thead th { font-weight: 640; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+.guide tbody tr:nth-child(odd) { background: var(--band); }
+.guide tbody td:first-child { font-weight: 640; }
+.guide th:first-child { width: 28%; }
+/* Wrap a table of results in <div class="numbers">. Markdown column alignment adds inline styles, which the content policy blocks. */
+.guide .numbers { max-width: 46rem; }
+.guide .numbers :is(th, td):not(:first-child) { text-align: right; }
+.guide .numbers th:first-child { width: 50%; }
+
+@media (max-width: 44rem) { .guide :is(th, td) { padding: 0.6rem 0.5rem; hyphens: auto; hyphenate-limit-chars: 11 5 4; } }
+@media (max-width: 24rem) { .guide :is(th, td) { hyphenate-limit-chars: 8 4 3; } .guide th:first-child { width: 34%; } }
+@media (min-width: 62rem) {
+  .guide { display: grid; grid-template-columns: 5fr 8fr; column-gap: var(--space-8); }
+  .guide > * { grid-column: 2; }
+  .guide h2 { grid-column: 1; grid-row: span 2; }
+  .guide h2 + * { margin-top: var(--space-8); }
+}
