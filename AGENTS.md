@@ -14,7 +14,7 @@ Then look at the changed page in a browser at 390 and 1440 pixels wide, in both 
 ## Rules that are easy to break
 
 - **Claims need a source.** Every number comes from a file in a project repository. If you cannot point to it, do not write it. Do not combine scores from overlapping test sets.
-- **Nothing internal from an employer.** No internal names, architecture, numbers, screenshots or code. The JPMorganChase text repeats what Edy has already published. Do not add to what it claims without asking Edy.
+- **Nothing internal from an employer.** No internal names, architecture, numbers, screenshots or code. The JPMorganChase text repeats what Edy has already published. Do not add to what it claims without asking Edy. The steps for agent approval on the home page are a general pattern, so never tie them to an employer.
 - **No phone number**, and no email other than the one in `src/site.ts`.
 - **Guides answer one question each.** Start with the answer, then the numbers, what failed and what the test cannot show. They are in Edy's voice, so Edy approves them.
 - **Structured data repeats the page.** `src/schema.ts` may not claim anything a visitor cannot read.

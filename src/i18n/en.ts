@@ -85,7 +85,7 @@ export const en = {
       built: "Built with Python, FastAPI, LangGraph, SQLite and Ollama",
     },
     enterprise: {
-      name: "Agent tools at JPMorganChase",
+      name: "Agent integrations",
       finding: "An agent can ask for a change. A person decides.",
       body: [
         "I built a shared integration layer with the Model Context Protocol (MCP). It gives agents one consistent way to use business tools, with shared authentication and human approval for changes.",
@@ -93,10 +93,10 @@ export const en = {
       ],
       steps: [
         { name: "Request", text: "The agent picks a tool and fills in the inputs." },
-        { name: "Check", text: "The integration checks permissions and inputs before it shows the proposed change." },
+        { name: "Check", text: "Permissions and inputs are checked before anyone sees the proposed change." },
         { name: "Approve", text: "A person reviews the change. Without approval, nothing is written." },
       ],
-      note: "Simplified illustration. I can’t show internal systems or code.",
+      note: "A general pattern for agents that make changes. It does not describe any company’s system.",
     },
     approachTitle: "How I work with a team",
     approach: [

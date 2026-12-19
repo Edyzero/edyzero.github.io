@@ -86,7 +86,7 @@ export const es: Strings = {
       built: "Hecho con Python, FastAPI, LangGraph, SQLite y Ollama",
     },
     enterprise: {
-      name: "Herramientas para agentes en JPMorganChase",
+      name: "Integraciones para agentes",
       finding: "Un agente puede pedir un cambio. Una persona decide.",
       body: [
         "Creé una capa de integración compartida con el protocolo MCP. Ofrece a los agentes una forma uniforme de usar herramientas empresariales, con autenticación compartida y aprobación humana para los cambios.",
@@ -94,10 +94,10 @@ export const es: Strings = {
       ],
       steps: [
         { name: "Pedir", text: "El agente elige una herramienta y completa los datos." },
-        { name: "Validar", text: "La integración verifica los permisos y los datos antes de mostrar el cambio propuesto." },
+        { name: "Validar", text: "Se verifican los permisos y los datos antes de que alguien vea el cambio propuesto." },
         { name: "Aprobar", text: "Una persona revisa el cambio. Sin su aprobación, no se escribe nada." },
       ],
-      note: "Ilustración simplificada. No puedo mostrar sistemas ni código internos.",
+      note: "Un patrón general para agentes que hacen cambios. No describe el sistema de ninguna empresa.",
     },
     approachTitle: "Cómo trabajo con un equipo",
     approach: [

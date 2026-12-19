@@ -4,7 +4,7 @@ Measured on December 19, 2026, on a Mac, from the built site.
 
 ## Automated tests
 
-All 84 pass in Chromium on a Mac. GitHub runs them in Chromium, Firefox and WebKit on every pull request. One keyboard test is skipped in WebKit, because Safari leaves links out of the Tab order by default.
+All 85 pass in Chromium on a Mac. GitHub runs them in Chromium, Firefox and WebKit on every pull request. One keyboard test is skipped in WebKit, because Safari leaves links out of the Tab order by default.
 
 They cover page metadata, the author record on every project and guide, the figures in the guides, navigation, both languages, the theme, contact links, the résumé download, both demos, the moving shape, keyboard use, pages without JavaScript, internal links, the 404 page, and layout at eight widths from 320 to 1920 pixels plus a phone on its side.
 

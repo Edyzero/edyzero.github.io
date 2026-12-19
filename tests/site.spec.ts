@@ -240,6 +240,10 @@ test("every internal link and file in the build exists", () => {
   expect(missing).toEqual([]);
 });
 
+test("the agent approval steps are not tied to an employer", () => {
+  for (const text of [en, es]) expect(JSON.stringify(text.home.enterprise)).not.toMatch(/JPMorgan|Chase/);
+});
+
 test("published text avoids the habits this site decided against", () => {
   const text = JSON.stringify(en) + JSON.stringify(es) + guideFiles.map((f) => readFileSync(join(guideDir, f), "utf8")).join("");
   for (const bad of ["—", "→", "·", "…", "seamless", "cutting-edge", "leverage", "passionate", "TODO"]) expect(text, bad).not.toContain(bad);
