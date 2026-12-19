@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edy De Rosas | Applied AI Engineer &amp; Agentic Systems Developer</title>
+  <meta name="description" content="Edy De Rosas is an Applied AI Engineer in Columbus, Ohio, specializing in enterprise AI agents, RAG, MCP integrations, LLM evaluation and business automation.">
+  <link rel="canonical" href="https://edyzero.github.io/">
+  <link rel="alternate" hreflang="en" href="https://edyzero.github.io/">
+  <link rel="alternate" hreflang="es" href="https://edyzero.github.io/es.html">
+  <meta property="og:title" content="Edy De Rosas — AI engineering portfolio">
+  <meta property="og:description" content="Try a World Bank population comparison and inspect a local language model’s answer against its sources.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://edyzero.github.io/">
+  <meta name="theme-color" content="#f9faff">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="lab.js" defer></script>
+  <script src="sculpture.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2.3" y="4.5" width="19.4" height="15" rx="2.6"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .8C5.7.8.7 5.8.7 12c0 5 3.2 9.2 7.7 10.7.6.1.8-.2.8-.5v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.2-1.3-5.2-5.6 0-1.2.5-2.2 1.2-3-.1-.3-.5-1.4.1-3 0 0 1-.3 3.1 1.1 1-.3 1.9-.4 2.9-.4.9 0 1.9.1 2.8.4C17 5 18 5.4 18 5.4c.6 1.6.2 2.7.1 3 .7.8 1.2 1.8 1.2 3 0 4.3-2.6 5.3-5.1 5.6.4.3.7 1 .7 2v3.2c0 .3.2.6.8.5 4.5-1.5 7.6-5.7 7.6-10.7C23.3 5.8 18.3.8 12 .8Z"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#work">Skip to work</a>
+  <header class="shell">
+    <a class="brand" href="#top" aria-label="Edyzero home"><img src="assets/mark.svg" width="35" height="35" alt="">edyzero</a>
+    <nav aria-label="Main navigation">
+      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="tools">
+    <a class="language" lang="es" hreflang="es" href="es.html" aria-label="Ver en español" title="Español">ES</a>
+    <button class="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="icon moon"><path d="M21 14A9 9 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="icon sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2m0-16-2 2M6 18l-2 2"/></svg>
+    </button>
+    <a class="profile" aria-label="GitHub" href="https://github.com/Edyzero"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span><svg class="icon small" aria-hidden="true"><use href="#external"/></svg></a>
+    </div>
+  </header>
+  <main>
+    <section class="hero shell" aria-labelledby="name">
+      <div class="intro">
+        <p class="label location"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></svg>Columbus, Ohio</p>
+        <h1 id="name">Edy De Rosas<span>.</span></h1>
+        <p class="role">Applied AI Engineer</p>
+        <p class="summary">I build AI agents, search systems and automation for work where people need to verify the answer.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">Explore my work<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="btn secondary" href="Edy-De-Rosas-Resume.pdf" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Résumé</a>
+        </div>
+      </div>
+      <div class="art" hidden>
+        <canvas id="knot" aria-label="A blue trefoil knot made of points. Drag or use the arrow keys to rotate." tabindex="0"></canvas>
+        <div class="art-controls">
+          <span class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4m10-8 4 4-4 4"/></svg>Drag to rotate</span>
+          <button type="button" id="pause" aria-label="Pause rotation" title="Pause rotation">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path id="motion" d="M8 6v12m8-12v12"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="work" class="work">
+      <div class="shell">
+        <h2 class="label section-title">Selected work</h2>
+        <article class="featured">
+          <div class="description">
+            <h3>Public Evidence Lab</h3>
+            <p>Ask a question about population data. The app calculates differences from exact World Bank records or uses a local language model to explain the methodology with citations.</p>
+            <p>Reviewers can follow each claim to its source before approving a report.</p>
+            <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>SQLite</li><li>MiniLM</li><li>Ollama</li></ul>
+            <div class="links">
+              <a href="https://github.com/Edyzero/public-evidence-lab">View code<svg class="icon small" aria-hidden="true"><use href="#external"/></svg></a>
+              <a href="https://github.com/Edyzero/public-evidence-lab/blob/main/reports/release-evaluation.md">Read evaluation<svg class="icon small" aria-hidden="true"><use href="#external"/></svg></a>
+            </div>
+          </div>
+          <div class="demo">
+            <div class="switch" role="group" aria-label="Project examples" hidden>
+              <button type="button" aria-pressed="true" aria-controls="numbers">Population data</button>
+              <button type="button" aria-pressed="false" aria-controls="model">RAG review</button>
+            </div>
+            <div id="numbers">
+              <div class="result">
+                <div><p id="leader">India leads China by</p><output id="gap" for="year">41,960,791</output></div>
+                <strong id="display-year">2024</strong>
+              </div>
+              <div class="plot" hidden>
+                <svg viewBox="0 0 466 150" role="img" aria-label="Population in billions. India crosses above China in 2021 in this dataset.">
+                  <g class="grid"><path d="M40 15H452M40 75H452M40 135H452"/></g>
+                  <g class="ticks"><text x="0" y="19">1.5B</text><text x="0" y="79">1.25B</text><text x="0" y="139">1.0B</text></g>
+                  <path id="china" class="series"/><path id="india" class="series"/>
+                  <path id="cursor" d="M0 8V140"/>
+                  <circle id="dot-cn" r="4"/><circle id="dot-in" r="4"/>
+                </svg>
+                <label class="sr" for="year">Select a year from 2000 through 2024</label>
+                <input type="range" min="2000" max="2024" value="2024" id="year">
+                <div class="axis"><span>2000</span><span>2006</span><span>2012</span><span>2018</span><span>2024</span></div>
+              </div>
+              <p class="legend"><span>India <b id="value-in">1,450,935,791</b></span><span>China <b id="value-cn">1,408,975,000</b></span></p>
+              <p class="caption"><a href="https://github.com/Edyzero/public-evidence-lab/tree/main/third_party/worldbank-population">World Bank WDI</a> · Annual estimates in people · <a href="#sources">Data notes</a></p>
+            </div>
+            <div id="model" hidden>
+              <div class="sample-head">
+                <p class="label">Recorded Llama 3.2 output</p>
+                <button type="button" id="swap">See a failure <span aria-hidden="true">→</span></button>
+              </div>
+              <h4 id="question"></h4>
+              <p class="excerpt" id="excerpt"></p>
+              <div class="assessment"><strong id="verdict"></strong><p id="note"></p></div>
+              <a class="caption" href="https://github.com/Edyzero/public-evidence-lab/blob/main/reports/release-evaluation.md#inspect-four-attempts">Inspect the source and review ↗</a>
+            </div>
+          </div>
+        </article>
+        <div class="finding">
+          <strong>What I learned</strong>
+          <p>The system returned the expected response type in <a href="https://github.com/Edyzero/public-evidence-lab/blob/main/reports/release-evaluation.md">104 of 120 attempts</a>. One draft still confused population growth with a population count. That’s why I check whether a passage supports the claim, even when the citation is valid.</p>
+        </div>
+        <div class="projects">
+          <article class="case">
+            <p class="label">Enterprise automation</p>
+            <h3>Agent integrations</h3>
+            <p>I built a shared integration layer using the Model Context Protocol (MCP). Agents can use business tools while people retain control over changes.</p>
+            <details>
+              <summary>Explore the workflow</summary>
+              <div class="flow" role="group" aria-label="Illustrative workflow stages">
+                <button type="button" aria-pressed="true">Request</button><span>→</span>
+                <button type="button" aria-pressed="false">Check</button><span>→</span>
+                <button type="button" aria-pressed="false">Approve</button>
+              </div>
+              <p class="step" aria-live="polite">An agent identifies a task and proposes a tool call with specific inputs.</p>
+              <p class="caption">Conceptual example. No internal services are connected.</p>
+            </details>
+          </article>
+          <article class="case">
+            <p class="label">Independent development</p>
+            <h3>TopCut</h3>
+            <p>I’m building an Android video editor with multitrack previews, picture-in-picture compositing and audio mixing. The media stays on the device.</p>
+            <details>
+              <summary>How I test the editor</summary>
+              <p>I check that a frame in the preview matches the exported video. I also repeat edits, undo and redo them, and test how the timeline responds under load.</p>
+              <p class="caption">Development builds · Android Media3 · FFmpeg · Gradle</p>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="experience" class="shell split">
+      <h2 class="label section-title">Experience</h2>
+      <div>
+        <h3>JPMorganChase</h3>
+        <p class="sub">16+ years in financial services</p>
+        <div class="entry">
+          <p class="label">October 2025 – Present</p>
+          <h4>Data Domain Architect Analyst</h4>
+          <p>I develop AI agents, integrate business tools through MCP and build reusable workflows. My focus is on how people validate the results and decide which actions to approve.</p>
+        </div>
+        <div class="entry">
+          <p class="label">Earlier roles</p>
+          <h4>Quality, investigations and operations</h4>
+          <p>I worked in KYC quality review, investigated escalated complaints and supported branch teams. I used Python and Excel VBA to automate repetitive workload tracking and data checks.</p>
+        </div>
+      </div>
+    </section>
+    <section id="about" class="shell split">
+      <h2 class="label section-title">About me</h2>
+      <div>
+        <p class="lead">I’m Edy, a bilingual engineer in Columbus, Ohio. Investigating financial complaints taught me to ask, “What evidence would change my mind?”</p>
+        <p>That question shapes how I work with language models. I like building tools that let someone retrace an answer, find the weak spot and correct it. I work in English and Spanish.</p>
+        <p>Outside work, I experiment with lossless data compression in Python, edit video and explore aerial photography.</p>
+        <div class="education"><h4>Education</h4>
+          <p>University of Arizona · Bachelor’s degree, 2022<br>Thinkful · Web development and front-end certificates, 2023</p>
+        </div>
+        <a class="text-link" href="https://github.com/Edyzero?tab=repositories">More work on GitHub <svg class="icon small" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </section>
+    <section id="contact" class="contact">
+      <div class="shell">
+        <h2 class="label section-title">Contact</h2>
+        <div class="outreach">
+          <div><h3>Let’s talk.</h3><p>Interested in AI agents, enterprise automation or a role on your team?</p></div>
+          <div class="contact-methods"><div class="email">
+            <a href="mailto:Edyzero@hotmail.com">Edyzero@hotmail.com <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <button type="button" id="copy" aria-label="Copy email address" title="Copy email address" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 4H5a2 2 0 0 0-2 2v10"/></svg></button>
+            <span role="status" id="copy-status"></span>
+          </div><a class="social" href="https://www.linkedin.com/in/edyderosas/">Connect on LinkedIn ↗</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell">
+    <div><span>© Edy De Rosas</span><a href="https://www.linkedin.com/in/edyderosas/">LinkedIn ↗</a><a href="https://github.com/Edyzero">GitHub ↗</a><a href="#top">Back to top ↑</a></div>
+    <details id="sources"><summary>Data &amp; credits</summary>
+      <p>Population comparison derived from <a href="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank World Development Indicators</a>, 2000–2024. Sources include the UN Population Division, national statistical offices, Eurostat and UN Statistics Division. India and China selected for this chart. Differences calculated in the browser. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://datacatalog.worldbank.org/public-licenses">Additional terms</a>. No endorsement implied.</p>
+      <p>Recorded answers from <a href="https://github.com/Edyzero/public-evidence-lab">Public Evidence Lab</a>, built with Llama. Fonts licensed under the SIL Open Font License · <a href="assets/fonts/manrope-license.txt">Manrope</a> and <a href="assets/fonts/plex-mono-license.txt">IBM Plex Mono</a>.</p>
+    </details>
+  </footer>
+</body>
+</html>
