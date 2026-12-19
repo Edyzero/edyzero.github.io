@@ -13,7 +13,7 @@ const { resume: r, meta } = t(lang);
       <div>
         <p class="who">{site.name}, {r.role}</p>
         <p class="soft">{r.place}</p>
-        <p class="links"><a class="button no-print" href={site.resumePdf} download hreflang="en">{r.download}</a><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.linkedin}>linkedin.com/in/edyderosas</a><a href={site.github}>github.com/Edyzero</a></p>
+        <p class="links"><a class="button no-print" href={site.resumePdf} download hreflang="en">{r.download}</a><a href={`mailto:${site.email}`}>{site.email}</a><a class="print-only" href={site.url}>edyzero.github.io</a><a href={site.linkedin}>linkedin.com/in/edyderosas</a><a href={site.github}>github.com/Edyzero</a></p>
         <p class="lede">{r.summary}</p>
       </div>
     </header>
@@ -47,6 +47,7 @@ const { resume: r, meta } = t(lang);
   h3 { font-size: 1.1875rem; }
   .who { font-size: var(--size-3); font-weight: 640; letter-spacing: -0.012em; }
   .links { margin-block: var(--space-5); }
+  .links .print-only { display: none; }
   .lede, li, dd { max-width: 42rem; }
   .entry + .entry { margin-top: var(--space-6); }
   ul { margin-top: var(--space-2); padding-left: 1.2rem; }
@@ -64,6 +65,7 @@ const { resume: r, meta } = t(lang);
     h2, h3 { font-size: 10.5pt; }
     .who { font-size: 18pt; }
     .lede { font-size: 10.5pt; max-width: none; }
+    .links .print-only { display: inline; }
     .links { margin-block: 0.4rem; } .links a:not(.button) { min-height: 0; }
     li, dd { max-width: none; }
     ul { margin-top: 0.15rem; } li + li { margin-top: 0.1rem; }

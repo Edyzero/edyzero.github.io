@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import InvoiceFigure from "./InvoiceFigure.astro";
+import Sculpture from "./Sculpture.astro";
 import Crossover from "./Crossover.astro";
 import ClaimCheck from "./ClaimCheck.astro";
 import GuideList from "./GuideList.astro";
@@ -13,7 +14,7 @@ const { home: h, ui, meta } = t(lang);
 ---
 
 <Base lang={lang} page="home" title={meta.homeTitle} description={meta.homeDescription} jsonLd={homeSchema(lang)}>
-  <section class="hero" aria-labelledby="name">
+  <section class="wrap hero" aria-labelledby="name">
     <div class="intro">
       <h1 id="name">Edy <span>De Rosas</span></h1>
       <p class="role">{h.role}</p>
@@ -25,19 +26,21 @@ const { home: h, ui, meta } = t(lang);
       </p>
       <ul class="facts soft">{h.facts.map((f) => <li>{f}</li>)}</ul>
     </div>
-    <InvoiceFigure lang={lang} />
+    <Sculpture lang={lang} />
   </section>
 
   <div id="work">
-    <section class="wrap section band project chart-right">
+    <section class="wrap section band project">
       <div class="text prose">
         <h2 class="part">{h.workTitle}</h2>
         <h3 class="name">{h.invoice.name}</h3>
         <p class="finding">{h.invoice.finding}</p>
-        {h.invoice.body.map((p) => <p>{p}</p>)}
+        <p>{h.invoice.body[0]}</p>
         <p class="links"><a href={href(lang, "invoice")}>{h.invoice.link}</a><a href={site.invoiceRepo}>{ui.code}</a></p>
         <p class="small soft">{h.invoice.built}</p>
       </div>
+      <div class="show"><InvoiceFigure lang={lang} /></div>
+      <p class="text compare">{h.invoice.body[1]}</p>
       <div class="show"><Crossover lang={lang} /></div>
     </section>
 
@@ -71,18 +74,14 @@ const { home: h, ui, meta } = t(lang);
         <figcaption class="small soft">{h.enterprise.note}</figcaption>
       </figure>
     </section>
-
-    <section class="wrap section project">
-      <div class="text">
-        <h3 class="name">{h.topcut.name}</h3>
-        <p class="finding">{h.topcut.finding}</p>
-      </div>
-      <div class="show prose">
-        {h.topcut.body.map((p) => <p>{p}</p>)}
-        <p class="small soft">{h.topcut.built}</p>
-      </div>
-    </section>
   </div>
+
+  <section class="wrap section project" aria-labelledby="approach">
+    <div class="text"><h2 id="approach">{h.approachTitle}</h2></div>
+    <ol class="show steps wide">
+      {h.approach.map((s) => <li><strong>{s.name}</strong><span>{s.text}</span></li>)}
+    </ol>
+  </section>
 
   <section class="wrap section band project" aria-labelledby="guides">
     <div class="text prose">
@@ -114,12 +113,11 @@ const { home: h, ui, meta } = t(lang);
 </Base>
 
 <style>
-  .hero { padding-top: clamp(1.5rem, 3vw, 3rem); }
-  .intro { padding-inline: var(--edge); padding-bottom: var(--space-6); }
+  .hero { padding-block: clamp(1.5rem, 3vw, 3rem) var(--space-8); }
   h1 { font-size: var(--size-name); line-height: 0.95; letter-spacing: -0.045em; font-weight: 760; }
   h1 span { display: inline-block; }
   .role { font-size: var(--size-3); font-weight: 560; margin-block: var(--space-4) var(--space-5); letter-spacing: -0.012em; }
-  .hero .lede { max-width: 27rem; }
+  .hero .lede { max-width: 30rem; }
   .hero .links { margin-top: var(--space-5); column-gap: var(--space-4); }
   .facts { list-style: none; margin-top: var(--space-5); line-height: 1.65; }
 
@@ -131,7 +129,7 @@ const { home: h, ui, meta } = t(lang);
   .steps { list-style: none; counter-reset: step; }
   .steps li { display: grid; gap: var(--space-1) var(--space-5); padding: var(--space-5) var(--space-4); counter-increment: step; }
   .steps li:nth-child(odd) { background: var(--band-strong); }
-  .steps strong { font-size: var(--size-3); letter-spacing: -0.012em; }
+  .steps strong { font-size: var(--size-3); letter-spacing: -0.012em; line-height: 1.25; }
   .steps strong::before { content: counter(step) ". "; }
   figcaption { margin-top: var(--space-4); padding-inline: var(--space-4); }
 
@@ -144,14 +142,16 @@ const { home: h, ui, meta } = t(lang);
   .stacked .text { display: grid; gap: var(--space-5) var(--space-7); margin-bottom: var(--space-7); }
   .after { margin-top: var(--space-5); }
 
-  @media (max-width: 61.99rem) { .project .show { margin-top: var(--space-6); } }
-  @media (min-width: 40rem) { .steps li { grid-template-columns: 9rem 1fr; align-items: baseline; } }
+  .compare { max-width: var(--measure); }
+  @media (max-width: 61.99rem) { .project .show, .compare { margin-top: var(--space-6); } }
+  @media (min-width: 48rem) {
+    .hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: var(--space-6); align-items: center; }
+  }
+  @media (min-width: 40rem) { .steps li { grid-template-columns: 9rem 1fr; align-items: baseline; } .steps.wide li { grid-template-columns: 14.5rem 1fr; } }
   @media (min-width: 62rem) {
-    h1 { font-size: clamp(3.9rem, 5.6vw, 5.5rem); }
-    .hero { display: grid; grid-template-columns: calc(var(--edge) + clamp(20rem, 30vw, 27rem)) minmax(0, 1fr); align-items: start; padding-bottom: var(--space-8); }
-    .intro { padding-right: var(--space-7); padding-bottom: 0; }
     .project:not(.stacked) { display: grid; grid-template-columns: 5fr 8fr; column-gap: var(--space-8); align-items: start; }
-    .chart-right .show { align-self: center; }
+    .compare { margin-top: var(--space-8); }
+    .compare + .show { margin-top: var(--space-8); }
     .stacked .text { grid-template-columns: 5fr 8fr; column-gap: var(--space-8); }
   }
 </style>

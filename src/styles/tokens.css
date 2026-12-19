@@ -21,6 +21,10 @@
   --series-a: #2456b8;
   --series-b: #b3590a;
 
+  /* The dots of the shape in the hero, from the far side to the near side. */
+  --shape-far: #a9bfb1;
+  --shape-near: #10241b;
+
   --surface: var(--paper);
 
   --font: "Public Sans Variable", "Helvetica Neue", Arial, sans-serif;
@@ -61,6 +65,8 @@
   --ok: #7ccf9f;
   --flag: #ff9c8f;
   --flag-wash: #3a1d1a;
+  --shape-far: #32473c;
+  --shape-near: #e8f1eb;
   --series-a: #6f9bf0;
   --series-b: #c9822f;
 }

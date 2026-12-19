@@ -1,12 +1,12 @@
 import type { Strings } from "./en";
 
 export const es: Strings = {
-  bio: "Ingeniero de IA aplicada que desarrolla agentes, buscadores y automatización para tareas en las que hay que verificar la respuesta.",
-  topics: ["Agentes de IA", "Model Context Protocol", "Generación aumentada por recuperación (RAG)", "Evaluación de modelos de lenguaje", "Aprobación humana de acciones de IA", "Procesamiento de documentos"],
+  bio: "Ingeniero de IA aplicada que convierte procesos manuales en agentes, sistemas de búsqueda y automatización que las personas pueden verificar.",
+  topics: ["Agentes de IA", "Model Context Protocol", "Generación aumentada por recuperación (RAG)", "Evaluación de modelos de lenguaje", "Aprobación humana de acciones de IA", "Procesamiento de documentos", "Automatización de procesos empresariales"],
   meta: {
     homeTitle: "Edy De Rosas, ingeniero de IA aplicada",
     homeDescription:
-      "Ingeniero de IA aplicada en Columbus, Ohio. Desarrollo agentes de IA, buscadores y automatización para tareas en las que hay que verificar la respuesta. Inglés y español.",
+      "Ingeniero de IA aplicada en Columbus, OH. Convierto procesos manuales en agentes y herramientas de IA que las personas pueden verificar. Más de 16 años en servicios financieros.",
     invoiceTitle: "Invoice Intelligence AI, caso de estudio de Edy De Rosas",
     invoiceDescription:
       "Cómo comparé reglas escritas a mano con un modelo Llama 3.2 local en 100 facturas sintéticas, en qué falló cada uno y una demostración de las validaciones.",
@@ -15,7 +15,7 @@ export const es: Strings = {
       "Una aplicación de búsqueda con citas para datos de población del Banco Mundial, con respuestas reales del modelo: aciertos y errores.",
     resumeTitle: "Currículum de Edy De Rosas, ingeniero de IA aplicada",
     resumeDescription:
-      "Ingeniero de IA aplicada con más de 16 años en servicios financieros. Experiencia, proyectos, habilidades y formación.",
+      "Ingeniero de IA aplicada con una trayectoria de más de 16 años en servicios financieros. Experiencia, proyectos, habilidades y formación.",
     guidesTitle: "Guías para crear IA que se pueda verificar, por Edy De Rosas",
     guidesDescription:
       "Respuestas breves y probadas sobre facturas, citas de la IA y aprobación de agentes, con los números, los fallos y lo que las pruebas no demuestran.",
@@ -34,6 +34,8 @@ export const es: Strings = {
     otherLanguageLabel: "View this page in English",
     theme: "Tema oscuro",
     viewWork: "Ver proyectos",
+    pauseShape: "Pausar la figura en movimiento",
+    playShape: "Iniciar la figura en movimiento",
     code: "Código en GitHub",
     caseStudy: "Leer el caso de estudio",
     footerFont: "Tipografía Public Sans. Datos de población del Banco Mundial, CC BY 4.0.",
@@ -41,20 +43,20 @@ export const es: Strings = {
   },
   home: {
     role: "Ingeniero de IA aplicada",
-    lede: "Desarrollo agentes de IA, buscadores y automatización para tareas en las que hay que verificar la respuesta.",
-    facts: ["Columbus, Ohio", "Inglés y español", "Más de 16 años en servicios financieros"],
+    lede: "Convierto procesos manuales en agentes y herramientas de IA que las personas pueden verificar. Mis años en operaciones bancarias me enseñaron a conocer el trabajo antes de automatizarlo.",
+    facts: ["Columbus, OH", "Inglés y español", "Más de 16 años en servicios financieros"],
     invoiceAlt:
       "Factura en inglés de Nordic Fiber Optics AB, una empresa ficticia. Subtotal de 7,862.08 euros, impuesto de 1,572.42 e importe a pagar de 9,720.25. Los recuadros marcan los valores que leyó el programa; el importe a pagar aparece en rojo.",
     tallyLabel: "Comprobación aritmética de la factura de ejemplo, en euros",
     tally: { subtotal: "Subtotal", tax: "Impuesto", sum: "La suma da", asked: "La factura pide" },
     heroCaption:
-      "Uno de mis proyectos detectó esta diferencia de €285.75 y dejó la factura en manos de una persona. Los recuadros marcan lo que leyó el programa. El proveedor es ficticio.",
+      "La aplicación detectó esta diferencia de €285.75 y dejó la factura en manos de una persona. Los recuadros marcan lo que leyó. El proveedor es ficticio.",
     workTitle: "Proyectos destacados",
     invoice: {
       name: "Invoice Intelligence AI",
       finding: "Las reglas ganaron al modelo hasta que cambió el diseño",
       body: [
-        "Esta aplicación lee una factura, la compara con su orden de compra y envía cualquier duda a una persona.",
+        "Esta aplicación lee una factura, la compara con su orden de compra y envía cualquier duda a una persona. Hice el recorrido completo, desde el PDF hasta la pantalla de revisión.",
         "Comparé dos formas de leer: OCR con reglas escritas a mano y Llama 3.2 en mi propia computadora. Las reglas fueron más rápidas y precisas en general. Con un diseño que ninguno había visto, no reconocieron los totales rotulados “Balance Payable” y el modelo tomó la delantera.",
       ],
       link: "Leer el caso y probar las validaciones",
@@ -88,7 +90,7 @@ export const es: Strings = {
       finding: "Un agente puede pedir un cambio. Una persona decide.",
       body: [
         "Creé una capa de integración compartida con el protocolo MCP. Ofrece a los agentes una forma uniforme de usar herramientas empresariales, con autenticación compartida y aprobación humana para los cambios.",
-        "También escribo habilidades reutilizables para agentes que ayudan a mis colegas a seguir procesos comunes.",
+        "También convierto requisitos del negocio en procesos automatizados y escribo habilidades reutilizables para agentes que ayudan a mis colegas a seguirlos.",
       ],
       steps: [
         { name: "Pedir", text: "El agente elige una herramienta y completa los datos." },
@@ -97,15 +99,13 @@ export const es: Strings = {
       ],
       note: "Ilustración simplificada. No puedo mostrar sistemas ni código internos.",
     },
-    topcut: {
-      name: "TopCut",
-      finding: "Un editor de video para Android, en desarrollo",
-      body: [
-        "TopCut tiene vista previa multipista, superposición de imágenes y mezcla de audio. Los archivos permanecen en el dispositivo.",
-        "Compruebo que cada fotograma de la vista previa coincida con el video exportado. También repito, deshago y rehago ediciones, y mido cómo responde la línea de tiempo bajo carga.",
-      ],
-      built: "Hecho con Android Media3, FFmpeg y Gradle",
-    },
+    approachTitle: "Cómo trabajo con un equipo",
+    approach: [
+      { name: "Conocer el trabajo", text: "Revisé expedientes KYC, investigué reclamaciones complejas y apoyé a equipos de sucursales. Creé herramientas con Python y Excel para ese trabajo mientras lo hacía." },
+      { name: "Crear todo", text: "Invoice Intelligence va desde un PDF hasta la decisión de una persona. Hice la extracción, las validaciones, la API, la pantalla de revisión y las pruebas." },
+      { name: "Probar casos nuevos", text: "Aparté 100 facturas sintéticas antes de las pruebas y publico los fallos junto con las puntuaciones." },
+      { name: "Ayudar a usarlo", text: "En JPMorganChase reviso resultados con equipos técnicos y de negocio, documento excepciones y escribo habilidades para agentes que ayudan a mis colegas a empezar." },
+    ],
     guidesText: "Preguntas que he puesto a prueba en mis propios proyectos, con los resultados y sus límites.",
     experienceTitle: "Experiencia",
     experience: [
@@ -124,10 +124,10 @@ export const es: Strings = {
     aboutTitle: "Sobre mí",
     about: [
       "Investigar reclamaciones financieras me enseñó a preguntarme qué evidencia me haría cambiar de opinión. Esa pregunta guía mi trabajo con los modelos de lenguaje. Me gusta crear herramientas que permiten rastrear una respuesta, encontrar el punto débil y corregirlo.",
-      "Fuera del trabajo, experimento con la compresión de datos sin pérdida en Python, edito videos y practico la fotografía aérea.",
+      "Fuera del trabajo, desarrollo TopCut, un editor de video para Android. También experimento con la compresión de datos sin pérdida en Python y practico la fotografía aérea.",
     ],
     contactTitle: "Contacto",
-    contact: "¿Te interesa hablar sobre agentes de IA, automatización empresarial o una oportunidad en tu equipo? El correo es la mejor forma de contactarme.",
+    contact: "¿Buscas un ingeniero de IA o un “forward deployed engineer”? El correo es la mejor forma de contactarme.",
   },
   invoice: {
     title: "Invoice Intelligence AI",
@@ -356,10 +356,10 @@ export const es: Strings = {
   resume: {
     title: "Currículum",
     role: "Ingeniero de IA aplicada",
-    place: "Columbus, Ohio. Inglés y español.",
+    place: "Columbus, OH. Inglés y español.",
     download: "Descargar el PDF (en inglés)",
     summary:
-      "Ingeniero bilingüe con más de 16 años en servicios financieros. Desarrollo agentes de IA, sistemas de búsqueda y automatización de procesos, con énfasis en respuestas rastreables, aprobación humana y evaluaciones que otros puedan repetir.",
+      "Ingeniero de IA aplicada con una trayectoria de más de 16 años en servicios financieros. Trabajo con equipos técnicos y de negocio para convertir procesos manuales en agentes de IA, sistemas de búsqueda y automatización. Doy prioridad a las respuestas rastreables, la aprobación humana y las evaluaciones que otros puedan repetir.",
     experienceTitle: "Experiencia",
     jobs: [
       {
@@ -407,9 +407,9 @@ export const es: Strings = {
     ],
     skillsTitle: "Habilidades",
     skills: [
-      ["Lenguajes", "Python, JavaScript, TypeScript, SQL"],
-      ["IA", "LangGraph, MCP, búsqueda híbrida, generación aumentada por recuperación, evaluación de LLM"],
-      ["Software", "FastAPI, Flask, React, API REST, SQLite, Docker, Git, pruebas de regresión automatizadas"],
+      ["Lenguajes", "Python, SQL, TypeScript, JavaScript"],
+      ["IA", "Agentes de IA, MCP, LangGraph, integración de herramientas, generación aumentada por recuperación (RAG), búsqueda híbrida, embeddings, salida estructurada, evaluación de LLM, modelos locales con Ollama"],
+      ["Software", "FastAPI, Flask, React, API REST, SQLite, Docker, Git, GitHub Actions, pruebas de regresión automatizadas"],
     ],
     educationTitle: "Formación",
     education: [

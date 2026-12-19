@@ -2,9 +2,9 @@
 
 My portfolio: [edyzero.github.io](https://edyzero.github.io/), in English and [Spanish](https://edyzero.github.io/es/).
 
-![Home page. My name and role are on the left. On the right is a fictional invoice with its subtotal, tax and amount due marked, and the amount due flagged in red because it is 285.75 euros too high.](docs/screenshots/home-desktop.webp)
+![Home page. My name and role are on the left. On the right is a knot drawn in dots, which spins and stretches toward the pointer.](docs/screenshots/home-desktop.webp)
 
-The home page opens with an invoice that one of my projects caught asking for €285.75 too much. Each case study has something to try:
+Each case study has something to try:
 
 - [Invoice Intelligence AI](https://edyzero.github.io/work/invoice-intelligence/) lets you edit an invoice and see which checks catch it.
 - [Public Evidence Lab](https://edyzero.github.io/work/public-evidence-lab/) compares population records by year and shows four recorded model answers, three of them flawed.
@@ -13,7 +13,7 @@ Three [guides](https://edyzero.github.io/guides/) answer questions I tested in t
 
 ## How it is built
 
-It is a static [Astro](https://astro.build/) site in TypeScript and plain CSS. There is no UI framework, tracking, cookies or request to another server. The only scripts are the theme button, the invoice checks and the year picker. The pages read fine without them.
+It is a static [Astro](https://astro.build/) site in TypeScript and plain CSS. There is no UI framework, tracking, cookies or request to another server. The only scripts are the theme button, the moving shape on the home page, the invoice checks and the year picker. The pages read fine without them.
 
 | Path | What is there |
 |---|---|
@@ -23,6 +23,7 @@ It is a static [Astro](https://astro.build/) site in TypeScript and plain CSS. T
 | `src/schema.ts` | The record that tells search engines who I am and what I wrote |
 | `src/components/` | One file per page, plus the figures and demos |
 | `src/scripts/checks.ts` | The invoice rules, copied in behavior from the Python project |
+| `src/scripts/sculpture.ts` | The shape on the home page that spins and follows the pointer |
 | `src/data/` | Benchmark results and World Bank population records |
 | `src/styles/tokens.css` | Colors, type sizes and spacing for both themes |
 | `tests/` | Browser, accessibility and rule tests |
@@ -61,7 +62,7 @@ $env:PW_EXE = "C:\Program Files\Google\Chrome\Application\chrome.exe"
 npm run test:chromium
 ```
 
-After changing the home page, run `npm run build` and then `npm run images` to redraw the preview images that appear when the site is shared.
+After changing the home page, run `npm run build` and then `npm run images` to redraw the preview images that appear when the site is shared. The same command prints the résumé page to the résumé PDF, so the two always match.
 
 ## Add a guide
 

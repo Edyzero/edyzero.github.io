@@ -11,7 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "images": "node scripts/social-images.mjs",
+    "images": "node scripts/render-files.mjs",
     "test": "npm run build && playwright test",
     "test:chromium": "npm run build && playwright test --project=chromium"
   },

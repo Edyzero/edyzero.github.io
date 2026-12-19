@@ -14,14 +14,14 @@ Then look at the changed page in a browser at 390 and 1440 pixels wide, in both 
 ## Rules that are easy to break
 
 - **Claims need a source.** Every number comes from a file in a project repository. If you cannot point to it, do not write it. Do not combine scores from overlapping test sets.
-- **Nothing internal from an employer.** No internal names, architecture, numbers, screenshots or code. The JPMorganChase text was approved as written. Ask Edy before changing what it claims.
+- **Nothing internal from an employer.** No internal names, architecture, numbers, screenshots or code. The JPMorganChase text repeats what Edy has already published. Do not add to what it claims without asking Edy.
 - **No phone number**, and no email other than the one in `src/site.ts`.
 - **Guides answer one question each.** Start with the answer, then the numbers, what failed and what the test cannot show. They are in Edy's voice, so Edy approves them.
 - **Structured data repeats the page.** `src/schema.ts` may not claim anything a visitor cannot read.
 - **Change both languages together.** Write the Spanish; do not translate word for word.
 - **Red and green mean wrong and right.** Never use them for decoration or for a chart series.
 - **`src/scripts/checks.ts` mirrors `invoice-intelligence-ai`.** Change it only when the Python rules change.
-- **Do not replace the résumé PDF** unless Edy supplies or approves the new file.
+- **The résumé PDF is printed from the résumé page** by `npm run images`. Edy approves changes to either one.
 - **No third-party requests.** Fonts, images and scripts are served from this site, and a test enforces it.
 
 ## Skills

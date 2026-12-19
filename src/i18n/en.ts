@@ -1,11 +1,11 @@
 export const en = {
   /** One line about Edy. Use the same words on LinkedIn and GitHub. */
-  bio: "Applied AI engineer who builds agents, search systems and automation for work where people need to verify the answer.",
-  topics: ["AI agents", "Model Context Protocol", "Retrieval-augmented generation", "LLM evaluation", "Human approval of AI actions", "Document processing"],
+  bio: "Applied AI engineer who turns manual business processes into AI agents, retrieval systems and automation that people can check.",
+  topics: ["AI agents", "Model Context Protocol", "Retrieval-augmented generation", "LLM evaluation", "Human approval of AI actions", "Document processing", "Business process automation"],
   meta: {
     homeTitle: "Edy De Rosas, Applied AI Engineer",
     homeDescription:
-      "Applied AI engineer in Columbus, Ohio. I build AI agents, search systems and automation for work where people need to verify the answer. English and Spanish.",
+      "Applied AI engineer in Columbus, OH. I turn manual business processes into AI agents and tools that people can check. 16+ years in financial services.",
     invoiceTitle: "Invoice Intelligence AI, case study by Edy De Rosas",
     invoiceDescription:
       "How I tested hand-written rules against a local Llama 3.2 on 100 synthetic invoices, what each got wrong, and a working demo of the checks.",
@@ -14,7 +14,7 @@ export const en = {
       "A search and citation app for World Bank population data, with recorded examples of the language model getting it right and getting it wrong.",
     resumeTitle: "Résumé of Edy De Rosas, Applied AI Engineer",
     resumeDescription:
-      "Applied AI engineer with more than 16 years in financial services. Experience, projects, skills and education.",
+      "Applied AI engineer with a background of more than 16 years in financial services. Experience, projects, skills and education.",
     guidesTitle: "Guides to building AI people can check, by Edy De Rosas",
     guidesDescription:
       "Short, tested answers about invoices, AI citations and agent approval, with the numbers, the failures and what the tests can’t show.",
@@ -33,6 +33,8 @@ export const en = {
     otherLanguageLabel: "Ver esta página en español",
     theme: "Dark theme",
     viewWork: "View selected work",
+    pauseShape: "Pause the moving shape",
+    playShape: "Start the moving shape",
     code: "Code on GitHub",
     caseStudy: "Read the case study",
     footerFont: "Set in Public Sans. Population data from the World Bank, CC BY 4.0.",
@@ -40,20 +42,20 @@ export const en = {
   },
   home: {
     role: "Applied AI Engineer",
-    lede: "I build AI agents, search systems and automation for work where people need to verify the answer.",
-    facts: ["Columbus, Ohio", "English and Spanish", "16+ years in financial services"],
+    lede: "I turn manual business processes into AI agents and tools that people can check. Years in bank operations taught me to learn the work before I automate it.",
+    facts: ["Columbus, OH", "English and Spanish", "16+ years in financial services"],
     invoiceAlt:
       "Invoice from Nordic Fiber Optics AB, a fictional company. Subtotal 7,862.08 euros, sales tax 1,572.42, amount due 9,720.25. Boxes mark the values the software read, and the amount due is boxed in red.",
     tallyLabel: "Arithmetic check on the sample invoice, in euros",
     tally: { subtotal: "Subtotal", tax: "Sales tax", sum: "Adds up to", asked: "Invoice asks for" },
     heroCaption:
-      "One of my projects found this €285.75 difference and held the invoice for a person. The boxes mark what the software read. The vendor is fictional.",
+      "The app found this €285.75 difference and held the invoice for a person. The boxes mark what it read. The vendor is fictional.",
     workTitle: "Selected work",
     invoice: {
       name: "Invoice Intelligence AI",
       finding: "Rules beat the model until the layout changed",
       body: [
-        "This app reads an invoice, checks it against its purchase order and sends anything doubtful to a person.",
+        "This app reads an invoice, checks it against its purchase order and sends anything doubtful to a person. I built the whole path, from the PDF to the review screen.",
         "I compared two ways of reading: OCR with hand-written rules, and Llama 3.2 running locally. The rules were faster and more accurate overall. On a layout neither had seen, they missed totals labeled “Balance Payable” and the model pulled ahead.",
       ],
       link: "Read the case study and try the checks",
@@ -87,7 +89,7 @@ export const en = {
       finding: "An agent can ask for a change. A person decides.",
       body: [
         "I built a shared integration layer with the Model Context Protocol (MCP). It gives agents one consistent way to use business tools, with shared authentication and human approval for changes.",
-        "I also write reusable agent skills that help colleagues follow common workflows.",
+        "I also turn business requirements into automated workflows, and write reusable agent skills that help colleagues follow them.",
       ],
       steps: [
         { name: "Request", text: "The agent picks a tool and fills in the inputs." },
@@ -96,15 +98,13 @@ export const en = {
       ],
       note: "Simplified illustration. I can’t show internal systems or code.",
     },
-    topcut: {
-      name: "TopCut",
-      finding: "An Android video editor, in development",
-      body: [
-        "TopCut has multitrack previews, picture-in-picture compositing and audio mixing. Media stays on the device.",
-        "I check that a frame in the preview matches the exported video. I also repeat edits, undo and redo them, and test how the timeline responds under load.",
-      ],
-      built: "Built with Android Media3, FFmpeg and Gradle",
-    },
+    approachTitle: "How I work with a team",
+    approach: [
+      { name: "Learn the work", text: "I reviewed KYC files, investigated escalated complaints and supported branch teams. I built Python and Excel tools for that work while I was doing it." },
+      { name: "Build all of it", text: "Invoice Intelligence goes from a PDF to a person’s decision. I built the extraction, the checks, the API, the review screen and the tests." },
+      { name: "Test on new cases", text: "I set aside 100 synthetic invoices before testing, and I publish the failures along with the scores." },
+      { name: "Help people use it", text: "At JPMorganChase I review outputs with business and technical teams, document exceptions and write agent skills that help colleagues get started." },
+    ],
     guidesText: "Questions I’ve tested in my own projects, with the results and their limits.",
     experienceTitle: "Experience",
     experience: [
@@ -123,10 +123,10 @@ export const en = {
     aboutTitle: "About me",
     about: [
       "Investigating financial complaints taught me to ask, “What evidence would change my mind?” That question shapes how I work with language models. I like building tools that let someone retrace an answer, find the weak spot and correct it.",
-      "Outside work, I experiment with lossless data compression in Python, edit video and explore aerial photography.",
+      "Outside work, I’m building TopCut, an Android video editor. I also experiment with lossless data compression in Python and explore aerial photography.",
     ],
     contactTitle: "Contact",
-    contact: "Interested in AI agents, enterprise automation or a role on your team? Email is the best way to reach me.",
+    contact: "Hiring an AI engineer or a forward deployed engineer? Email is the best way to reach me.",
   },
   invoice: {
     title: "Invoice Intelligence AI",
@@ -355,10 +355,10 @@ export const en = {
   resume: {
     title: "Résumé",
     role: "Applied AI Engineer",
-    place: "Columbus, Ohio. English and Spanish.",
+    place: "Columbus, OH. English and Spanish.",
     download: "Download the PDF",
     summary:
-      "Bilingual engineer with more than 16 years in financial services. I build AI agents, retrieval systems and business automation, with an emphasis on traceable answers, human approval and evaluations others can repeat.",
+      "Applied AI engineer with a background of more than 16 years in financial services. I work with business and technical teams to turn manual processes into AI agents, retrieval systems and automation. My work emphasizes traceable answers, human approval and evaluations others can repeat.",
     experienceTitle: "Experience",
     jobs: [
       {
@@ -368,7 +368,7 @@ export const en = {
         points: [
           "Built an integration layer with the Model Context Protocol (MCP) so agents can use enterprise services through consistent tools, with shared authentication and human approval for changes.",
           "Developed reusable agent skills and instructions that help colleagues follow common workflows and get started with AI-assisted tools.",
-          "Translate business requirements into automated workflows, and work with technical and business teams to review outputs, document exceptions and improve usability.",
+          "Turn business requirements into automated workflows, and work with technical and business teams to review outputs, document exceptions and improve usability.",
         ],
       },
       {
@@ -406,9 +406,9 @@ export const en = {
     ],
     skillsTitle: "Skills",
     skills: [
-      ["Languages", "Python, JavaScript, TypeScript, SQL"],
-      ["AI", "LangGraph, MCP, hybrid search, retrieval-augmented generation, LLM evaluation"],
-      ["Software", "FastAPI, Flask, React, REST APIs, SQLite, Docker, Git, automated regression testing"],
+      ["Languages", "Python, SQL, TypeScript, JavaScript"],
+      ["AI", "AI agents, MCP, LangGraph, tool integration, retrieval-augmented generation (RAG), hybrid search, embeddings, structured output, LLM evaluation, local models with Ollama"],
+      ["Software", "FastAPI, Flask, React, REST APIs, SQLite, Docker, Git, GitHub Actions, automated regression testing"],
     ],
     educationTitle: "Education",
     education: [

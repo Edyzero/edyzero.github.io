@@ -2,7 +2,7 @@
 export const site = {
   name: "Edy De Rosas",
   url: "https://edyzero.github.io",
-  email: "Edyzero@hotmail.com",
+  email: "edyzero@gmail.com",
   github: "https://github.com/Edyzero",
   linkedin: "https://www.linkedin.com/in/edyderosas/",
   resumePdf: "/Edy-De-Rosas-Resume.pdf",

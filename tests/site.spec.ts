@@ -89,7 +89,7 @@ test("the résumé downloads as a PDF", async ({ page }) => {
 test("contact links are correct", async ({ page }) => {
   await page.goto("/");
   const footer = page.locator("footer");
-  await expect(footer.locator('a[href^="mailto:"]')).toHaveAttribute("href", "mailto:Edyzero@hotmail.com");
+  await expect(footer.locator('a[href^="mailto:"]')).toHaveAttribute("href", "mailto:edyzero@gmail.com");
   await expect(footer.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", "https://www.linkedin.com/in/edyderosas/");
   await expect(footer.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/Edyzero");
 });

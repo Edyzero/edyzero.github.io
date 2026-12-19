@@ -1,0 +1,35 @@
+---
+/** Decoration for the hero. The canvas is hidden from screen readers; the pause button is not. */
+import type { Lang } from "../site";
+import { t } from "../i18n";
+const { lang } = Astro.props as { lang: Lang };
+const { ui } = t(lang);
+---
+
+<div class="sculpture">
+  <canvas aria-hidden="true"></canvas>
+  <button type="button" data-pause={ui.pauseShape} data-play={ui.playShape} data-state="playing" aria-label={ui.pauseShape}>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="bars" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="arrow" d="M8 5l11 7-11 7z" /></svg>
+  </button>
+</div>
+
+<script>
+  import { sculpture } from "../scripts/sculpture";
+  const figure = document.querySelector<HTMLElement>(".sculpture");
+  if (figure) sculpture(figure);
+</script>
+
+<style>
+  .sculpture { position: relative; min-width: 0; aspect-ratio: 1; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+  button {
+    position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
+    background: none; border: 0; border-radius: var(--radius); color: var(--ink-soft); cursor: pointer;
+  }
+  button:hover { color: var(--ink); }
+  path { fill: currentColor; }
+  [data-state="playing"] .arrow, [data-state="paused"] .bars { display: none; }
+  /* The theme script sets data-theme, so without JavaScript there is no empty space. */
+  :global(:root:not([data-theme])) .sculpture { display: none; }
+  @media print { .sculpture { display: none; } }
+</style>

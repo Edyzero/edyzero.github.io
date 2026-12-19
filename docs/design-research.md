@@ -10,7 +10,7 @@ Done in December 2026 before any page was built. The goal was to collect princip
 | [Hamel Husain](https://hamel.dev/) | Evaluation work comes before tool lists | Findings as headings |
 | [Distill](https://distill.pub/) | Figures carry the argument | One figure per project |
 | [Bartosz Ciechanowski](https://ciechanow.ski/) | Small interactive pieces inside an ordinary article | Demos that explain one idea |
-| [Rauno Freiberg](https://rauno.me/) | The work is the interface | An invoice as the hero |
+| [Rauno Freiberg](https://rauno.me/) | The work is the interface | An invoice from the project as its picture |
 | [Siteinspire](https://www.siteinspire.com/) | Uneven columns and plain labels | The 5 to 8 grid |
 | [Minimal Gallery](https://minimal.gallery/) | Few elements, strong spacing | No cards |
 | [Awwwards](https://www.awwwards.com/) and [Lapa Ninja](https://www.lapa.ninja/) | Show which portfolio styles are common now | A list of what to avoid |
