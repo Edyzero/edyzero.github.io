@@ -189,7 +189,7 @@ test("text at 200% still fits", async ({ page }) => {
     await page.goto(path);
     await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
     expect(await overflow(page), `${path}, large text`).toBeLessThanOrEqual(0);
-    // Browser zoom at 200% on a 1280 by 800 window.
+    // Approximate 200% zoom by halving the CSS viewport of a 1280 by 800 window.
     await page.evaluate(() => (document.documentElement.style.fontSize = ""));
     await page.setViewportSize({ width: 640, height: 400 });
     expect(await overflow(page), `${path}, zoomed`).toBeLessThanOrEqual(0);

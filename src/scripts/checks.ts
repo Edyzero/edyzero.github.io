@@ -1,8 +1,8 @@
 /**
  * A small version of the checks in invoice-intelligence-ai
  * (backend/app/pipeline/validation.py and backend/app/core/security.py).
- * Same tolerances, same phrases. Amounts are whole cents so nothing is lost to
- * floating point. The original uses Python's Decimal.
+ * This demo uses the default tolerances and a fixed purchase order. It rounds
+ * parsed amounts to integer cents. The backend uses Python's Decimal.
  */
 export type Invoice = Record<"number" | "po" | "issued" | "due" | "subtotal" | "tax" | "total" | "note", string>;
 export type CheckId = "lines" | "tax" | "total" | "po" | "duplicate" | "dates" | "hidden";

@@ -1,7 +1,7 @@
 // Tells Bing and the other IndexNow search engines which pages changed.
 //   node scripts/indexnow.mjs changed          before publishing: prints the changed addresses as JSON
 //   node scripts/indexnow.mjs send '["…"]'     after publishing: submits them
-// The key is public by design. It only proves that the sender controls the site.
+// IndexNow checks the submitted key against the public key file on the site.
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 

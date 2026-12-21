@@ -53,7 +53,7 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5
 
-  # Search engines that use IndexNow, such as Bing, learn about changed pages right away.
+  # Notify IndexNow only after Pages has deployed the changed URLs.
   announce:
     needs: [test, deploy]
     runs-on: ubuntu-latest

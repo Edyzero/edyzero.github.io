@@ -1,5 +1,5 @@
 export const en = {
-  /** One line about Edy. Use the same words on LinkedIn and GitHub. */
+  /** Short description for the Person record in the site’s structured data. */
   bio: "Applied AI engineer who turns manual business processes into AI agents, retrieval systems and automation that people can check.",
   topics: ["AI agents", "Model Context Protocol", "Retrieval-augmented generation", "LLM evaluation", "Human approval of AI actions", "Document processing", "Business process automation"],
   meta: {
