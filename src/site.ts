@@ -1,7 +1,7 @@
 /** Facts used in more than one place. Change them here only. */
 export const site = {
   name: "Edy De Rosas",
-  url: "https://edyzero.github.io",
+  url: "https://edyzero.com",
   email: "edyzero@gmail.com",
   github: "https://github.com/Edyzero",
   linkedin: "https://www.linkedin.com/in/edyderosas/",

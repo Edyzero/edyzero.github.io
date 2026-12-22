@@ -7,4 +7,4 @@ User-agent: OAI-SearchBot
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://edyzero.github.io/sitemap-index.xml
+Sitemap: https://edyzero.com/sitemap-index.xml

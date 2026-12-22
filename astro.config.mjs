@@ -8,7 +8,7 @@ const themeInit = readFileSync(new URL("./src/scripts/theme-init.js", import.met
 const themeHash = `sha256-${createHash("sha256").update(themeInit).digest("base64")}`;
 
 export default defineConfig({
-  site: "https://edyzero.github.io",
+  site: "https://edyzero.com",
   trailingSlash: "always",
   build: { format: "directory" },
   markdown: { syntaxHighlight: false },

@@ -6,7 +6,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const root = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
-const site = process.env.SITE ?? "https://edyzero.github.io";
+const site = process.env.SITE ?? "https://edyzero.com";
 const endpoint = process.env.INDEXNOW_ENDPOINT ?? "https://api.indexnow.org/indexnow";
 const [command, list] = process.argv.slice(2);
 

@@ -29,7 +29,7 @@ for (const path of all) {
     expect((await page.title()).length).toBeGreaterThan(15);
     const description = await page.locator('meta[name="description"]').getAttribute("content");
     expect(description!.length).toBeGreaterThan(50);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://edyzero.github.io${path}`);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://edyzero.com${path}`);
     await expect(page.locator('link[rel="alternate"]')).toHaveCount(3);
     expect(problems).toEqual([]);
   });
@@ -229,8 +229,8 @@ test("every internal link and file in the build exists", () => {
     const html = readFileSync(join(dist, file), "utf8");
     const self = "/" + file.replace(/index\.html$/, "");
     for (const [, link] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
-      const url = new URL(link!, `https://edyzero.github.io${self}`);
-      if (url.origin !== "https://edyzero.github.io") continue;
+      const url = new URL(link!, `https://edyzero.com${self}`);
+      if (url.origin !== "https://edyzero.com") continue;
       const target = join(dist, url.pathname, url.pathname.endsWith("/") ? "index.html" : "");
       if (!existsSync(target)) missing.push(`${file} -> ${link}`);
       else if (url.hash && !readFileSync(target, "utf8").includes(`id="${url.hash.slice(1)}"`)) missing.push(`${file} -> ${link}`);

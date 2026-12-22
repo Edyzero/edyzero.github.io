@@ -10,7 +10,7 @@ import { all, pages } from "./pages";
 
 const dir = (path: string) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 const read = (path: string) => readFileSync(join(dir("dist"), path, "index.html"), "utf8");
-const person = "https://edyzero.github.io/#person";
+const person = "https://edyzero.com/#person";
 
 type Node = Record<string, any>;
 const schema = (path: string): Node[] => {
@@ -26,7 +26,7 @@ test("one record describes Edy, and every project and guide points to it", () =>
   for (const path of all.filter((p) => /\/(work|guides)\/.+/.test(p))) {
     const [node] = schema(path);
     expect(node!.author["@id"], path).toBe(person);
-    expect(node!.url, path).toBe(`https://edyzero.github.io${path}`);
+    expect(node!.url, path).toBe(`https://edyzero.com${path}`);
   }
 });
 
@@ -64,7 +64,7 @@ test("crawlers are allowed, every page is in the sitemap and the IndexNow key is
   for (const bot of ["*", "Bingbot", "OAI-SearchBot", "PerplexityBot", "Claude-SearchBot"]) expect(robots).toContain(`User-agent: ${bot}`);
   expect(robots).not.toContain("Disallow");
   const sitemap = await (await request.get("/sitemap-0.xml")).text();
-  for (const path of all) expect(sitemap).toContain(`<loc>https://edyzero.github.io${path}</loc>`);
+  for (const path of all) expect(sitemap).toContain(`<loc>https://edyzero.com${path}</loc>`);
   const key = readdirSync(dir("public")).find((f) => /^[0-9a-f]{32}\.txt$/.test(f))!;
   expect((await (await request.get(`/${key}`)).text()).trim()).toBe(key.slice(0, -4));
 });

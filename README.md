@@ -1,16 +1,16 @@
 # edyzero.github.io
 
-My portfolio: [edyzero.github.io](https://edyzero.github.io/), in English and [Spanish](https://edyzero.github.io/es/).
+My portfolio: [edyzero.com](https://edyzero.com/), in English and [Spanish](https://edyzero.com/es/).
 
 ![Home page. My name and role are on the left. On the right is a knot drawn in dots, which spins and stretches toward the pointer.](docs/screenshots/home-desktop.webp)
 
 Each case study has something to try:
 
-- [Invoice Intelligence AI](https://edyzero.github.io/work/invoice-intelligence/) lets you edit an invoice and see which checks catch it.
-- [Strata LLMOps Gateway](https://edyzero.github.io/work/llmops-routing-gateway/) compares four routing policies and replays recorded OpenTelemetry traces for a normal request, a cache hit and a simulated provider outage.
-- [Public Evidence Lab](https://edyzero.github.io/work/public-evidence-lab/) compares population records by year and shows four recorded model answers, three of them flawed.
+- [Invoice Intelligence AI](https://edyzero.com/work/invoice-intelligence/) lets you edit an invoice and see which checks catch it.
+- [Strata LLMOps Gateway](https://edyzero.com/work/llmops-routing-gateway/) compares four routing policies and replays recorded OpenTelemetry traces for a normal request, a cache hit and a simulated provider outage.
+- [Public Evidence Lab](https://edyzero.com/work/public-evidence-lab/) compares population records by year and shows four recorded model answers, three of them flawed.
 
-Three [guides](https://edyzero.github.io/guides/) answer questions I tested in those projects, such as when rules read an invoice better than a language model.
+Three [guides](https://edyzero.com/guides/) answer questions I tested in those projects, such as when rules read an invoice better than a language model.
 
 ## How it is built
 
