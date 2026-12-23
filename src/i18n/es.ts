@@ -23,6 +23,7 @@ export const es: Strings = {
     notFoundDescription: "Esta página no existe.",
   },
   ui: {
+    previewAlt: "Edy De Rosas, ingeniero de IA aplicada, junto a un nudo dibujado con puntos.",
     skip: "Ir al contenido",
     nav: "Principal",
     work: "Proyectos",

@@ -30,6 +30,13 @@ test("one record describes Edy, and every project and guide points to it", () =>
   }
 });
 
+test("the text for the shared preview image names Edy and his role, not another picture", () => {
+  for (const [paths, s] of [[pages.map((p) => p.en), en], [pages.map((p) => p.es), es]] as const) {
+    expect(s.ui.previewAlt.toLowerCase()).toContain(`${site.name}, ${s.home.role}`.toLowerCase());
+    for (const path of paths) expect(read(path), path).toContain(`<meta property="og:image:alt" content="${s.ui.previewAlt}">`);
+  }
+});
+
 test("guides exist in both languages, show their answer first and match the benchmark", async ({ page }) => {
   const names = (lang: string) => readdirSync(dir(`src/guides/${lang}`)).sort();
   expect(names("es")).toEqual(names("en"));

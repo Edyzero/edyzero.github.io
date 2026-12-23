@@ -22,6 +22,8 @@ export const en = {
     notFoundDescription: "This page does not exist.",
   },
   ui: {
+    /** Describes og.png, the picture shown when any page is shared. */
+    previewAlt: "Edy De Rosas, Applied AI Engineer, beside a knot drawn in dots.",
     skip: "Skip to content",
     nav: "Main",
     work: "Work",
