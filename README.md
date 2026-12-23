@@ -84,7 +84,7 @@ The capture records spans with the OS performance counter anchored to wall time 
 2. Put the whole answer in `answer`. It appears first.
 3. Add the name to `tests/pages.ts`.
 
-Set `published` to the day it goes live, and add `updated` when the facts change.
+Set `published` to the day it goes live, and add `updated` when the facts change. The sitemap shows search engines the same date.
 
 ## Publish it
 
