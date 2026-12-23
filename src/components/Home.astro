@@ -75,6 +75,20 @@ const { home: h, ui, meta } = t(lang);
       </div>
     </section>
 
+    <section class="wrap section project stacked brief">
+      <div class="text">
+        <div>
+          <h3 class="name">{h.veritas.name}</h3>
+          <p class="finding">{h.veritas.finding}</p>
+        </div>
+        <div class="prose">
+          {h.veritas.body.map((p) => <p>{p}</p>)}
+          <p class="links"><a href={site.veritasRepo}>{h.veritas.link}</a></p>
+          <p class="small soft">{h.veritas.built}</p>
+        </div>
+      </div>
+    </section>
+
     <section class="wrap section band project">
       <div class="text prose">
         <h3 class="name">{h.enterprise.name}</h3>
@@ -90,21 +104,6 @@ const { home: h, ui, meta } = t(lang);
     </section>
   </div>
 
-  <section class="wrap section project" aria-labelledby="approach">
-    <div class="text"><h2 id="approach">{h.approachTitle}</h2></div>
-    <ol class="show steps wide">
-      {h.approach.map((s) => <li><strong>{s.name}</strong><span>{s.text}</span></li>)}
-    </ol>
-  </section>
-
-  <section class="wrap section band project" aria-labelledby="guides">
-    <div class="text prose">
-      <h2 id="guides">{ui.guides}</h2>
-      <p>{h.guidesText}</p>
-    </div>
-    <div class="show"><GuideList items={await guides(lang)} /></div>
-  </section>
-
   <section class="wrap section project" aria-labelledby="experience">
     <div class="text"><h2 id="experience">{h.experienceTitle}</h2></div>
     <div class="show">
@@ -115,6 +114,21 @@ const { home: h, ui, meta } = t(lang);
       </ol>
       <p class="links"><a href={href(lang, "resume")}>{h.experienceLink}</a></p>
     </div>
+  </section>
+
+  <section class="wrap section band project" aria-labelledby="approach">
+    <div class="text"><h2 id="approach">{h.approachTitle}</h2></div>
+    <ol class="show steps wide">
+      {h.approach.map((s) => <li><strong>{s.name}</strong><span>{s.text}</span></li>)}
+    </ol>
+  </section>
+
+  <section class="wrap section project" aria-labelledby="guides">
+    <div class="text prose">
+      <h2 id="guides">{ui.guides}</h2>
+      <p>{h.guidesText}</p>
+    </div>
+    <div class="show"><GuideList items={await guides(lang)} /></div>
   </section>
 
   <section class="wrap section band project" id="about" aria-labelledby="about-title">
@@ -156,6 +170,8 @@ const { home: h, ui, meta } = t(lang);
   .gateway { border-bottom: 1px solid var(--line); }
   .stacked .text { display: grid; gap: var(--space-5) var(--space-7); margin-bottom: var(--space-7); }
   .after { margin-top: var(--space-5); }
+  .brief { border-top: 1px solid var(--line); }
+  .brief .text { margin-bottom: 0; }
 
   .compare { max-width: var(--measure); }
   @media (max-width: 61.99rem) { .project .show, .compare { margin-top: var(--space-6); } }

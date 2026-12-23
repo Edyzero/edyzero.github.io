@@ -58,4 +58,4 @@ The boxes on the invoice are drawn once, with the wrong total last, and that is 
 
 ## Pages
 
-Home, two case studies, three guides with an index, and a résumé, each in both languages. Guides put the question on the left and the answer on the right, the same 5 to 8 split as everywhere else. Experience, About and Contact are sections of the home page because none has enough content for a page of its own. Agent integrations stay a short section for the same reason: what can be said publicly fits in a few sentences.
+Home, three case studies, three guides with an index, and a résumé, each in both languages. Guides put the question on the left and the answer on the right, the same 5 to 8 split as everywhere else. Experience, About and Contact are sections of the home page because none has enough content for a page of its own. Agent integrations stay a short section for the same reason: what can be said publicly fits in a few sentences.
