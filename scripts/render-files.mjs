@@ -22,6 +22,6 @@ for (const [path, file] of [["/", "og.png"], ["/es/", "og-es.png"]]) {
 const resume = await browser.newPage({ colorScheme: "light" });
 await resume.goto("http://localhost:4331/resume/", { waitUntil: "networkidle" });
 await resume.evaluate(() => document.fonts.ready);
-await resume.pdf({ path: "public/Edy-De-Rosas-Resume.pdf", format: "Letter", margin: { top: "0.5in", bottom: "0.45in", left: "0.65in", right: "0.65in" }, tagged: true });
+await resume.pdf({ path: "public/Edy-De-Rosas-Resume.pdf", format: "Letter", margin: { top: "0.45in", bottom: "0.4in", left: "0.65in", right: "0.65in" }, tagged: true });
 await browser.close();
 await server.stop();

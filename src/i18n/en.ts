@@ -44,7 +44,7 @@ export const en = {
   },
   home: {
     role: "Applied AI Engineer",
-    lede: "I turn manual business processes into AI agents and tools that people can check. Years in bank operations taught me to learn the work before I automate it.",
+    lede: "I turn manual business processes into AI agents and tools that people can check. I build the whole thing, from the API to the review screen and the tests. Years in bank operations taught me to learn the work before I automate it.",
     facts: ["Columbus, OH", "English and Spanish", "16+ years in financial services"],
     invoiceAlt:
       "Invoice from Nordic Fiber Optics AB, a fictional company. Subtotal 7,862.08 euros, sales tax 1,572.42, amount due 9,720.25. Boxes mark the values the software read, and the amount due is boxed in red.",
@@ -58,7 +58,7 @@ export const en = {
       finding: "Rules beat the model until the layout changed",
       body: [
         "This app reads an invoice, checks it against its purchase order and sends anything doubtful to a person. I built the whole path, from the PDF to the review screen.",
-        "I compared two ways of reading: OCR with hand-written rules, and Llama 3.2 running locally. The rules were faster and more accurate overall. On a layout neither had seen, they missed totals labeled “Balance Payable” and the model pulled ahead.",
+        "I compared two ways of reading the same text: hand-written rules, and Llama 3.2 running locally. The rules were faster and more accurate overall. On a layout neither had seen, they missed totals labeled “Balance Payable” and the model pulled ahead.",
       ],
       link: "Read the case study and try the checks",
       built: "Built with Python, FastAPI, LangGraph and React",
@@ -85,6 +85,16 @@ export const en = {
       verdict: "Wrong. The source defines percentage change, and the model used it to define a headcount.",
       link: "Read the case study",
       built: "Built with Python, FastAPI, LangGraph, SQLite and Ollama",
+    },
+    veritas: {
+      name: "Veritas RAG Workbench",
+      finding: "Finding the document was easier than answering the question",
+      body: [
+        "This tool answers technical questions from a set of documents and shows which passage supports each claim.",
+        "I tested it with 45 synthetic documents. For the 70 questions they could answer, every document needed was among the first five results. On the 15 that needed more than one document, answers copied from the passages gave only 50.6% of the required facts, and Llama 3.2 did no better. These are automatic scores, and no person has checked the answers.",
+      ],
+      link: "See the code and results on GitHub",
+      built: "Built with Python, FastAPI, SQLAlchemy, sentence-transformers and React",
     },
     enterprise: {
       name: "Agent integrations",
@@ -113,7 +123,7 @@ export const en = {
       {
         when: "October 2025 to present",
         role: "Data Domain Architect Analyst, JPMorganChase",
-        text: "I develop AI agents, integrate business tools through MCP and build reusable workflows. My focus is on how people validate the results and decide which actions to approve.",
+        text: "I develop AI agents, integrate business tools through MCP and build web apps where subject experts review AI-generated answers. I also led my team’s GitHub Copilot rollout. My focus is on how people validate the results and decide which actions to approve.",
       },
       {
         when: "2009 to 2025",
@@ -128,7 +138,7 @@ export const en = {
       "Outside work, I’m building TopCut, an Android video editor. I also experiment with lossless data compression in Python and explore aerial photography.",
     ],
     contactTitle: "Contact",
-    contact: "Hiring an AI engineer or a forward deployed engineer? Email is the best way to reach me.",
+    contact: "Want to talk about AI agents or automation? Email is the best way to reach me.",
   },
   invoice: {
     title: "Invoice Intelligence AI",
@@ -228,7 +238,7 @@ export const en = {
       },
     },
     resultsAfter: [
-      "The table compares the two original methods. I then reran all 100 cases, including 25 scans, with updated rules. When an amount was missing, I tried calling the local model. Correct amounts rose from 279 to 296 out of 304. Both versions still missed an invoice with no number.",
+      "The table compares the two original methods. I then ran the same 100 invoices again, including 25 scans, with updated rules. When an amount was missing, I tried calling the local model. Correct amounts rose from 279 to 296 out of 304. I already knew these invoices, so this wasn’t a fresh test. Both versions still missed an invoice with no number.",
       "Both let one problem invoice through, which is why the last step is a person. When the fields were correct, the checks caught every planted error and raised no false alarms, so the remaining mistakes come from reading the page.",
     ],
     hybridLink: "Inspect the 100 follow-up cases",
@@ -369,7 +379,7 @@ export const en = {
     place: "Columbus, OH. English and Spanish.",
     download: "Download the PDF",
     summary:
-      "Applied AI engineer with a background of more than 16 years in financial services. I work with business and technical teams to turn manual processes into AI agents, retrieval systems and automation. My work emphasizes traceable answers, human approval and evaluations others can repeat.",
+      "Applied AI engineer with a background of more than 16 years in financial services. I work with business and technical teams to turn manual processes into AI agents, retrieval systems and automation. I build the full application, from Python APIs to React interfaces and automated tests. My work emphasizes traceable answers, human approval and evaluations others can repeat.",
     experienceTitle: "Experience",
     jobs: [
       {
@@ -377,9 +387,11 @@ export const en = {
         org: "JPMorganChase",
         when: "October 2025 to present",
         points: [
-          "Built an integration layer with the Model Context Protocol (MCP) so agents can use enterprise services through consistent tools, with shared authentication and human approval for changes.",
-          "Developed reusable agent skills and instructions that help colleagues follow common workflows and get started with AI-assisted tools.",
-          "Turn business requirements into automated workflows, and work with technical and business teams to review outputs, document exceptions and improve usability.",
+          "Built a Model Context Protocol (MCP) integration layer that gives agents consistent access to enterprise services, with shared authentication and human approval for changes.",
+          "Built web apps where subject experts review AI-generated answers, using Python, Flask and JavaScript.",
+          "Developed the guidelines for an LLM call-quality scoring program and compared the model’s answers with human labels.",
+          "Led my team’s GitHub Copilot rollout and trained colleagues to use it.",
+          "Turn business requirements into automated workflows and reusable agent skills, and work with technical and business teams to review outputs and document exceptions.",
         ],
       },
       {
@@ -387,7 +399,9 @@ export const en = {
         org: "JPMorganChase",
         when: "2009 to 2025",
         points: [
-          "Reviewed KYC documentation, investigated escalated complaints and helped branch teams resolve complex transaction and procedural questions.",
+          "KYC Quality Analyst, 2021 to 2025. Reviewed the quality of KYC documentation.",
+          "Escalated Complaints Analyst, 2019 to 2021. Investigated escalated customer complaints.",
+          "Branch Operations Support, 2009 to 2019. Helped branch teams resolve complex questions.",
           "Built Python and Excel VBA tools to automate workload tracking and recurring data checks.",
         ],
       },
@@ -405,26 +419,32 @@ export const en = {
         name: "Public Evidence Lab",
         points: [
           "Built a local retrieval-augmented generation app with FastAPI, LangGraph, MiniLM and Ollama. Numerical questions go to SQLite, and generated claims link to source passages.",
-          "Evaluated 60 questions twice. The system matched 104 of 120 expected response types. Documented false refusals and unsupported claims separately.",
+          "Evaluated 60 questions twice. The system matched 104 of 120 expected response types.",
+        ],
+      },
+      {
+        name: "Veritas RAG Workbench",
+        points: [
+          "Built hybrid search that checks claims against sources. In a synthetic test it found every document needed, but multi-document answers gave only 50.6% of the required facts.",
         ],
       },
       {
         name: "Strata LLMOps Gateway",
         points: [
-          "Built a model router with OpenTelemetry traces and regression tests in CI. On 76 tasks, learned routing cut median inference from 3.99 s to 1.04 s versus R1 at a 256-token cap.",
+          "Built a model router with OpenTelemetry traces and regression tests in CI. It passed 41 of 76 tasks against 26 for Llama 3.2 alone, a lead that reversed under stricter code grading.",
         ],
       },
     ],
     skillsTitle: "Skills",
     skills: [
       ["Languages", "Python, SQL, TypeScript, JavaScript"],
-      ["AI", "AI agents, MCP, LangGraph, tool integration, retrieval-augmented generation (RAG), hybrid search, embeddings, structured output, LLM evaluation, local models with Ollama"],
-      ["Software", "FastAPI, Flask, React, REST APIs, SQLite, Docker, Git, GitHub Actions, automated regression testing"],
+      ["AI", "AI agents, MCP, LangGraph, retrieval-augmented generation (RAG), hybrid search, embeddings, structured output, LLM evaluation, scikit-learn, Ollama"],
+      ["Software", "FastAPI, Flask, React, REST APIs, pandas, SQLite, Redis, AWS S3, Docker, OpenTelemetry, Git, GitHub Actions, pytest, Playwright"],
     ],
     educationTitle: "Education",
     education: [
-      ["University of Arizona", "Bachelor’s degree, 2022"],
-      ["Thinkful", "Web Development and Front-End Web Development certificates, 2023"],
+      ["University of Arizona", "Bachelor of Science in Information Technology, 2022"],
+      ["Thinkful", "Certificates in Web and Front-End Web Development, 2023"],
     ],
   },
   guides: {

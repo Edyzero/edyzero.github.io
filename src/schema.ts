@@ -14,7 +14,8 @@ export const author = { "@type": "Person", "@id": personId, name: site.name, url
 
 const person = (lang: Lang) => ({
   ...author,
-  jobTitle: t(lang).home.role,
+  /** The title Edy holds at the employer in worksFor. The headline role is not a job title there. */
+  jobTitle: t(lang).resume.jobs[0]!.role,
   description: t(lang).bio,
   address: { "@type": "PostalAddress", addressLocality: "Columbus", addressRegion: "OH", addressCountry: "US" },
   knowsLanguage: ["en", "es"],

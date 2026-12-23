@@ -9,6 +9,7 @@ export const site = {
   strataRepo: "https://github.com/Edyzero/llmops-routing-gateway",
   invoiceRepo: "https://github.com/Edyzero/invoice-intelligence-ai",
   evidenceRepo: "https://github.com/Edyzero/public-evidence-lab",
+  veritasRepo: "https://github.com/Edyzero/veritas-rag-workbench",
 } as const;
 
 export type Lang = "en" | "es";

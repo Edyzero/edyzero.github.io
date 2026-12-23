@@ -21,7 +21,7 @@ const schema = (path: string): Node[] => {
 test("one record describes Edy, and every project and guide points to it", () => {
   for (const [path, s] of [["/", en], ["/es/", es]] as const) {
     const profile = schema(path).find((n) => n["@type"] === "ProfilePage")!;
-    expect(profile.mainEntity).toMatchObject({ "@id": person, name: "Edy De Rosas", jobTitle: s.home.role, description: s.bio, sameAs: [site.linkedin, site.github] });
+    expect(profile.mainEntity).toMatchObject({ "@id": person, name: "Edy De Rosas", jobTitle: s.resume.jobs[0]!.role, description: s.bio, sameAs: [site.linkedin, site.github] });
   }
   for (const path of all.filter((p) => /\/(work|guides)\/.+/.test(p))) {
     const [node] = schema(path);
@@ -83,4 +83,9 @@ test("the sitemap dates each guide with the day it last changed, and no other pa
     const date = entry.match(/<lastmod>(\d{4}-\d{2}-\d{2})/)?.[1];
     expect(date, path).toBe(/\/guides\/.+/.test(path) ? schema(path)[0]!.dateModified : undefined);
   }
+});
+
+test("the résumé PDF fits on one page", () => {
+  const pdf = readFileSync(new URL(`../public${site.resumePdf}`, import.meta.url), "latin1");
+  expect(pdf.match(/\/Type\s*\/Page\b(?!s)/g)).toHaveLength(1);
 });

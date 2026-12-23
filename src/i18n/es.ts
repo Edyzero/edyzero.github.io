@@ -44,7 +44,7 @@ export const es: Strings = {
   },
   home: {
     role: "Ingeniero de IA aplicada",
-    lede: "Convierto procesos manuales en agentes y herramientas de IA que las personas pueden verificar. Mis años en operaciones bancarias me enseñaron a conocer el trabajo antes de automatizarlo.",
+    lede: "Convierto procesos manuales en agentes y herramientas de IA que las personas pueden verificar. Desarrollo todo el software, desde la API hasta la pantalla de revisión y las pruebas. Mis años en operaciones bancarias me enseñaron a conocer el trabajo antes de automatizarlo.",
     facts: ["Columbus, OH", "Inglés y español", "Más de 16 años en servicios financieros"],
     invoiceAlt:
       "Factura en inglés de Nordic Fiber Optics AB, una empresa ficticia. Subtotal de 7,862.08 euros, impuesto de 1,572.42 e importe a pagar de 9,720.25. Los recuadros marcan los valores que leyó el programa; el importe a pagar aparece en rojo.",
@@ -58,7 +58,7 @@ export const es: Strings = {
       finding: "Las reglas ganaron al modelo hasta que cambió el diseño",
       body: [
         "Esta aplicación lee una factura, la compara con su orden de compra y envía cualquier duda a una persona. Hice el recorrido completo, desde el PDF hasta la pantalla de revisión.",
-        "Comparé dos formas de leer: OCR con reglas escritas a mano y Llama 3.2 en mi propia computadora. Las reglas fueron más rápidas y precisas en general. Con un diseño que ninguno había visto, no reconocieron los totales rotulados “Balance Payable” y el modelo tomó la delantera.",
+        "Comparé dos formas de leer el mismo texto: reglas escritas a mano y Llama 3.2 en mi propia computadora. Las reglas fueron más rápidas y precisas en general. Con un diseño que ninguno había visto, no reconocieron los totales rotulados “Balance Payable” y el modelo tomó la delantera.",
       ],
       link: "Leer el caso y probar las validaciones",
       built: "Hecho con Python, FastAPI, LangGraph y React",
@@ -85,6 +85,16 @@ export const es: Strings = {
       verdict: "Incorrecta. La fuente define un cambio porcentual y el modelo lo usó para definir un total de habitantes.",
       link: "Leer el caso de estudio",
       built: "Hecho con Python, FastAPI, LangGraph, SQLite y Ollama",
+    },
+    veritas: {
+      name: "Veritas RAG Workbench",
+      finding: "Encontrar el documento fue más fácil que responder la pregunta",
+      body: [
+        "Esta herramienta responde preguntas técnicas a partir de un conjunto de documentos y muestra qué texto respalda cada afirmación.",
+        "La probé con 45 documentos sintéticos. En las 70 preguntas que se podían responder, todos los documentos necesarios aparecieron entre los cinco primeros resultados. En las 15 que requerían más de un documento, las respuestas copiadas de los textos solo dieron el 50.6% de los datos necesarios, y Llama 3.2 no lo hizo mejor. Son puntuaciones automáticas y ninguna persona ha revisado las respuestas.",
+      ],
+      link: "Ver el código y los resultados en GitHub",
+      built: "Hecho con Python, FastAPI, SQLAlchemy, sentence-transformers y React",
     },
     enterprise: {
       name: "Integraciones para agentes",
@@ -113,7 +123,7 @@ export const es: Strings = {
       {
         when: "Octubre de 2025 a la fecha",
         role: "Data Domain Architect Analyst, JPMorganChase",
-        text: "Desarrollo agentes de IA, integro herramientas empresariales mediante MCP y diseño procesos reutilizables. Me enfoco en cómo las personas validan los resultados y deciden qué acciones aprobar.",
+        text: "Desarrollo agentes de IA, integro herramientas empresariales mediante MCP y creo aplicaciones web en las que especialistas revisan respuestas generadas por IA. También dirigí la adopción de GitHub Copilot en mi equipo. Me enfoco en cómo las personas validan los resultados y deciden qué acciones aprobar.",
       },
       {
         when: "2009 a 2025",
@@ -128,7 +138,7 @@ export const es: Strings = {
       "Fuera del trabajo, desarrollo TopCut, un editor de video para Android. También experimento con la compresión de datos sin pérdida en Python y practico la fotografía aérea.",
     ],
     contactTitle: "Contacto",
-    contact: "¿Buscas un ingeniero de IA o un “forward deployed engineer”? El correo es la mejor forma de contactarme.",
+    contact: "¿Quieres hablar de agentes de IA o de automatización? El correo es la mejor forma de contactarme.",
   },
   invoice: {
     title: "Invoice Intelligence AI",
@@ -228,7 +238,7 @@ export const es: Strings = {
       },
     },
     resultsAfter: [
-      "La tabla compara los dos métodos originales. Repetí la prueba con las reglas corregidas y las 100 facturas, incluidas las 25 que necesitaron OCR. Cuando faltaba un importe, probé a pedírselo al modelo local. Los aciertos subieron de 279 a 296 de 304 importes. A las dos versiones se les escapó una factura sin número.",
+      "La tabla compara los dos métodos originales. Repetí la prueba con las reglas corregidas y las mismas 100 facturas, incluidas las 25 que necesitaron OCR. Cuando faltaba un importe, probé a pedírselo al modelo local. Los aciertos subieron de 279 a 296 de 304 importes. Ya conocía estas facturas, así que no fue una prueba nueva. A las dos versiones se les escapó una factura sin número.",
       "Ambos dejaron pasar una factura con problemas, y por eso el último paso es una persona. Con los campos correctos, las validaciones detectaron todos los errores introducidos y no dieron falsas alarmas. Los fallos que quedan vienen de la lectura de la página.",
     ],
     hybridLink: "Ver los 100 casos de la segunda prueba",
@@ -369,7 +379,7 @@ export const es: Strings = {
     place: "Columbus, OH. Inglés y español.",
     download: "Descargar el PDF (en inglés)",
     summary:
-      "Ingeniero de IA aplicada con una trayectoria de más de 16 años en servicios financieros. Trabajo con equipos técnicos y de negocio para convertir procesos manuales en agentes de IA, sistemas de búsqueda y automatización. Doy prioridad a las respuestas rastreables, la aprobación humana y las evaluaciones que otros puedan repetir.",
+      "Ingeniero de IA aplicada con una trayectoria de más de 16 años en servicios financieros. Trabajo con equipos técnicos y de negocio para convertir procesos manuales en agentes de IA, sistemas de búsqueda y automatización. Desarrollo la aplicación completa, desde las API en Python hasta las interfaces en React y las pruebas automatizadas. Doy prioridad a las respuestas rastreables, la aprobación humana y las evaluaciones que otros puedan repetir.",
     experienceTitle: "Experiencia",
     jobs: [
       {
@@ -378,8 +388,10 @@ export const es: Strings = {
         when: "Octubre de 2025 a la fecha",
         points: [
           "Creé una capa de integración con el protocolo MCP para que los agentes usen servicios empresariales mediante herramientas uniformes, con autenticación compartida y aprobación humana para los cambios.",
-          "Desarrollé habilidades e instrucciones reutilizables para agentes que ayudan a mis colegas a seguir procesos comunes y a empezar a usar herramientas de IA.",
-          "Convierto requisitos del negocio en procesos automatizados y trabajo con equipos técnicos y de negocio para revisar resultados, documentar excepciones y mejorar el uso.",
+          "Creé aplicaciones web con Python, Flask y JavaScript en las que especialistas revisan respuestas generadas por IA.",
+          "Elaboré las guías de un programa que usa un LLM para evaluar la calidad de las llamadas y comparé las respuestas del modelo con las de personas.",
+          "Dirigí la adopción de GitHub Copilot en mi equipo y capacité a mis colegas.",
+          "Convierto requisitos del negocio en procesos automatizados y habilidades reutilizables para agentes, y trabajo con equipos técnicos y de negocio para revisar resultados y documentar excepciones.",
         ],
       },
       {
@@ -387,7 +399,9 @@ export const es: Strings = {
         org: "JPMorganChase",
         when: "2009 a 2025",
         points: [
-          "Revisé documentación KYC, investigué reclamaciones complejas y ayudé a equipos de sucursales a resolver dudas sobre transacciones y procedimientos.",
+          "KYC Quality Analyst, 2021 a 2025. Revisé la calidad de la documentación KYC.",
+          "Escalated Complaints Analyst, 2019 a 2021. Investigué reclamaciones complejas de clientes.",
+          "Branch Operations Support, 2009 a 2019. Ayudé a equipos de sucursales a resolver dudas complejas.",
           "Creé herramientas con Python y Excel VBA para automatizar el seguimiento de tareas y las validaciones de datos recurrentes.",
         ],
       },
@@ -405,25 +419,31 @@ export const es: Strings = {
         name: "Public Evidence Lab",
         points: [
           "Creé una aplicación local de generación aumentada por recuperación con FastAPI, LangGraph, MiniLM y Ollama. Las preguntas numéricas van a SQLite y las afirmaciones generadas enlazan con sus fuentes.",
-          "Evalué 60 preguntas dos veces. El sistema acertó 104 de 120 tipos de respuesta. Documenté por separado los rechazos injustificados y las afirmaciones sin respaldo.",
+          "Evalué 60 preguntas dos veces. El sistema acertó 104 de 120 tipos de respuesta.",
+        ],
+      },
+      {
+        name: "Veritas RAG Workbench",
+        points: [
+          "Creé una búsqueda híbrida que compara cada afirmación con su fuente. En una prueba sintética encontró todos los documentos necesarios, pero las respuestas que requerían varios documentos solo dieron el 50.6% de los datos.",
         ],
       },
       {
         name: "Strata LLMOps Gateway",
         points: [
-          "Desarrollé un selector de modelos con trazas de OpenTelemetry y pruebas de regresión en CI. En 76 tareas con un límite de 256 tokens, redujo la mediana de 3.99 s con R1 a 1.04 s.",
+          "Desarrollé un selector de modelos con trazas de OpenTelemetry y pruebas de regresión en CI. Acertó en 41 de 76 tareas, frente a 26 con Llama 3.2 por sí solo, una ventaja que se invirtió al calificar el código con más rigor.",
         ],
       },
     ],
     skillsTitle: "Habilidades",
     skills: [
       ["Lenguajes", "Python, SQL, TypeScript, JavaScript"],
-      ["IA", "Agentes de IA, MCP, LangGraph, integración de herramientas, generación aumentada por recuperación (RAG), búsqueda híbrida, embeddings, salida estructurada, evaluación de LLM, modelos locales con Ollama"],
-      ["Software", "FastAPI, Flask, React, API REST, SQLite, Docker, Git, GitHub Actions, pruebas de regresión automatizadas"],
+      ["IA", "Agentes de IA, MCP, LangGraph, generación aumentada por recuperación (RAG), búsqueda híbrida, embeddings, salida estructurada, evaluación de LLM, scikit-learn, Ollama"],
+      ["Software", "FastAPI, Flask, React, API REST, pandas, SQLite, Redis, AWS S3, Docker, OpenTelemetry, Git, GitHub Actions, pytest, Playwright"],
     ],
     educationTitle: "Formación",
     education: [
-      ["University of Arizona", "Licenciatura, 2022"],
+      ["University of Arizona", "Licenciatura en Tecnología de la Información (Bachelor of Science), 2022"],
       ["Thinkful", "Certificaciones en desarrollo web y front-end, 2023"],
     ],
   },

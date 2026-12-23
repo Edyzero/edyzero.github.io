@@ -3,8 +3,9 @@ import Base from "../layouts/Base.astro";
 import { href, site, type Lang } from "../site";
 import { t } from "../i18n";
 const { lang } = Astro.props as { lang: Lang };
-const cases = ["invoice", "evidence", "strata"] as const;
 const { resume: r, meta } = t(lang);
+/** Same order as the projects in the text. Veritas has no page here, so it links to its code. */
+const links = [site.url + href(lang, "invoice"), site.url + href(lang, "evidence"), site.veritasRepo, site.url + href(lang, "strata")];
 ---
 
 <Base lang={lang} page="resume" title={meta.resumeTitle} description={meta.resumeDescription}>
@@ -27,11 +28,11 @@ const { resume: r, meta } = t(lang);
     </section>
     <section>
       <h2>{r.projectsTitle}</h2>
-      <div>{r.projects.map((p, i) => <div class="entry"><h3><a href={site.url + href(lang, cases[i]!)}>{p.name}</a></h3><ul>{p.points.map((x) => <li>{x}</li>)}</ul></div>)}</div>
+      <div>{r.projects.map((p, i) => <div class="entry"><h3><a href={links[i]}>{p.name}</a></h3><ul>{p.points.map((x) => <li>{x}</li>)}</ul></div>)}</div>
     </section>
     <section>
       <h2>{r.skillsTitle}</h2>
-      <dl>{r.skills.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <dl class="skills">{r.skills.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     </section>
     <section>
       <h2>{r.educationTitle}</h2>
@@ -58,11 +59,11 @@ const { resume: r, meta } = t(lang);
   dt { font-weight: 640; }
   @media (min-width: 62rem) { header, section { grid-template-columns: 5fr 8fr; } }
   @media print {
-    article { padding: 0; font-size: 9.5pt; line-height: 1.4; }
+    article { padding: 0; font-size: 9.4pt; line-height: 1.34; }
     h1 { display: none; }
     header, section { grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.5rem 1rem; }
     header > div { grid-column: 1 / -1; }
-    section { margin-top: 0.9rem; }
+    section { margin-top: 0.7rem; }
     h2, h3 { font-size: 10.5pt; }
     .who { font-size: 18pt; }
     .lede { font-size: 10.5pt; max-width: none; }
@@ -70,9 +71,9 @@ const { resume: r, meta } = t(lang);
     .links { margin-block: 0.4rem; } .links a:not(.button) { min-height: 0; }
     li, dd { max-width: none; }
     ul { margin-top: 0.15rem; } li + li { margin-top: 0.1rem; }
-    .entry + .entry { margin-top: 0.6rem; }
+    .entry + .entry { margin-top: 0.45rem; }
     .entry { break-inside: avoid; }
     dl > div { display: flex; gap: 0.6rem; } dl > div + div { margin-top: 0.2rem; }
-    dt { min-width: 9rem; }
+    dt { min-width: 9rem; } .skills dt { min-width: 5rem; }
   }
 </style>
