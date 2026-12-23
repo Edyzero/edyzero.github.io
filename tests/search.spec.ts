@@ -75,3 +75,12 @@ test("crawlers are allowed, every page is in the sitemap and the IndexNow key is
   const key = readdirSync(dir("public")).find((f) => /^[0-9a-f]{32}\.txt$/.test(f))!;
   expect((await (await request.get(`/${key}`)).text()).trim()).toBe(key.slice(0, -4));
 });
+
+test("the sitemap dates each guide with the day it last changed, and no other page", async ({ request }) => {
+  const sitemap = await (await request.get("/sitemap-0.xml")).text();
+  for (const path of all) {
+    const entry = sitemap.split("<url>").find((part) => part.startsWith(`<loc>https://edyzero.com${path}</loc>`))!;
+    const date = entry.match(/<lastmod>(\d{4}-\d{2}-\d{2})/)?.[1];
+    expect(date, path).toBe(/\/guides\/.+/.test(path) ? schema(path)[0]!.dateModified : undefined);
+  }
+});
